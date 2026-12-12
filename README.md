@@ -1,6 +1,6 @@
 # Retail Revenue & Demand
 
-Personal project by [Mahir Ahmed](https://github.com/mahir-ahmed-23) · Power BI · Excel · SQL · Python · R
+Power BI · Excel · SQL · Python · R
 
 [**Interactive dashboard**](https://mahir-ahmed-23.github.io/retail-revenue-demand/) · [Power BI report (PDF)](powerbi/Report-preview.pdf) · [Excel planner](excel/Retail_Planner.xlsx) · [Decision brief](briefing/Management_Brief.pdf)
 
