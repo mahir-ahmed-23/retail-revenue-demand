@@ -1,0 +1,27 @@
+{
+  "source_rows": 1067371,
+  "dispositions": {
+    "cancellation": 15012,
+    "non_merchandise_code": 3622,
+    "nonpositive_price": 5846,
+    "other_market": 83093,
+    "overlap": 22523,
+    "partial_week": 32112,
+    "sale": 905163
+  },
+  "retained_lines": 920175,
+  "distinct_product_codes": 4681,
+  "observed_product_weeks": 188178,
+  "selection_end_exclusive": "2011-06-20",
+  "observed_weeks": 102,
+  "calendar_weeks": 104,
+  "weeks_without_activity": [
+    "2009-12-28",
+    "2010-12-27"
+  ],
+  "gross_pence": 1616196313,
+  "return_pence": 45792347,
+  "units": 8850607,
+  "return_units": 262495,
+  "invoices": 35198
+}

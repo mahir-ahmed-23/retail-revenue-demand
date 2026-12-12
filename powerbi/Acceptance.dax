@@ -1,0 +1,19 @@
+// Run after committing the 37 definitions in Retail.dax.
+// The table and column names are shared by the web model and the PBIP project.
+EVALUATE
+ROW (
+    "Product count", COUNTROWS ( Products ),
+    "Weekly rows", COUNTROWS ( WeeklySales ),
+    "Test and validation rows", COUNTROWS ( Backtest ),
+    "Test WAPE %", 100 * [Test WAPE],
+    "Baseline %", 100 * [Test baseline],
+    "Default change", [Profit change],
+    "Zero offer", CALCULATE ( [Profit change], DiscountChoice[pct] = 0, GrowthChoice[pct] = 0 ),
+    "Regular spend", [Order spend],
+    "Quiet spend", [Holiday spend],
+    "Item 22197 spend", CALCULATE ( [Order spend], Products[sku] = "22197" ),
+    "Item 22197 quiet", CALCULATE ( [Holiday spend], Products[sku] = "22197" ),
+    "Item 22197 budget", CALCULATE ( [Total budget], Products[sku] = "22197" ),
+    "Item 22197 sales", CALCULATE ( [Sold units], Products[sku] = "22197" ),
+    "Item 22197 tests", CALCULATE ( COUNTROWS(Backtest), Products[sku] = "22197" )
+)

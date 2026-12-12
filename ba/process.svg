@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="396" viewBox="0 0 1120 396" role="img" aria-labelledby="title description">
+  <title id="title">Promotion review</title>
+  <desc id="description">An analyst reconciles sales. The category lead checks profit. The buyer checks delivery and budget. A failed check stops the proposal at the relevant owner. If all checks pass, finance reviews the case for a limited pilot.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif; fill:#123441}
+      .owner {font-size:15px; font-weight:bold; letter-spacing:1.3px; fill:#006956}
+      .question {font-size:21px; font-weight:bold}
+      .action {font-size:18px; fill:#415b63}
+      .route {font-size:14px; font-weight:bold; letter-spacing:.8px}
+      .yes {fill:#006956}
+      .no {fill:#973e21}
+      .end {fill:white; font-size:19px; font-weight:bold}
+      .step {fill:#fff; stroke:#b9d2ce; stroke-width:1.5}
+      .next {fill:none; stroke:#006956; stroke-width:2.25; marker-end:url(#go)}
+      .pause {fill:none; stroke:#973e21; stroke-width:2; marker-end:url(#stop)}
+    </style>
+    <marker id="go" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#006956"/></marker>
+    <marker id="stop" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#973e21"/></marker>
+  </defs>
+  <rect width="1120" height="396" rx="14" fill="#f0f6f5"/>
+  <g text-anchor="middle">
+    <rect x="24" y="24" width="292" height="136" rx="9" class="step"/>
+    <text x="170" y="61" class="owner">ANALYST</text>
+    <text x="170" y="100" class="question">Do sales and returns</text>
+    <text x="170" y="127" class="question">reconcile by week?</text>
+    <rect x="398" y="24" width="292" height="136" rx="9" class="step"/>
+    <text x="544" y="61" class="owner">CATEGORY LEAD</text>
+    <text x="544" y="100" class="question">Does the offer improve</text>
+    <text x="544" y="127" class="question">gross profit?</text>
+    <rect x="772" y="24" width="292" height="136" rx="9" class="step"/>
+    <text x="918" y="61" class="owner">BUYER</text>
+    <text x="918" y="100" class="question">Can stock arrive on time</text>
+    <text x="918" y="127" class="question">and within budget?</text>
+    <path d="M316 98H394" class="next"/><path d="M690 98H768" class="next"/>
+    <text x="357" y="82" class="route yes">YES</text>
+    <text x="731" y="82" class="route yes">YES</text>
+    <path d="M170 160V220" class="pause"/>
+    <path d="M544 160V220" class="pause"/>
+    <path d="M918 160V220" class="pause"/>
+    <text x="194" y="195" class="route no">NO</text>
+    <text x="568" y="195" class="route no">NO</text>
+    <text x="942" y="195" class="route no">NO</text>
+    <text x="170" y="249" class="action">Resolve missing records</text>
+    <text x="170" y="273" class="action">or discrepancies.</text>
+    <text x="544" y="249" class="action">Keep regular prices.</text>
+    <text x="544" y="273" class="action">Review costs and demand.</text>
+    <text x="918" y="249" class="action">Revise the order and</text>
+    <text x="918" y="273" class="action">recalculate profit.</text>
+    <path d="M1064 98H1092V340H1068" class="next"/>
+    <text x="1061" y="224" class="route yes">YES</text>
+    <rect x="24" y="308" width="1040" height="64" rx="8" fill="#123441"/>
+    <text x="544" y="347" class="end">Finance reviews the case for a limited pilot.</text>
+  </g>
+</svg>

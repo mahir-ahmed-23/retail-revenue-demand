@@ -1,0 +1,124 @@
+{
+  "selected": "recent_median",
+  "period_start": "2011-12-05",
+  "period_end": "2012-01-01",
+  "budget": 15173,
+  "full_order_cost": 20231.24,
+  "spend": 15172.83,
+  "units_ordered": 15562,
+  "forecast_units": 32722,
+  "gap_units": 839,
+  "exposed_skus": 8,
+  "lead_warnings": 2,
+  "risk_gbp": 952.07,
+  "base_revenue": 68671.86,
+  "promo_revenue": 74201.06,
+  "base_gp": 27490.58,
+  "promo_gp": 24788.04,
+  "change_gp": -2702.54,
+  "holiday_factor": 0.3618814445124535,
+  "holiday_spend": 2804.39,
+  "holiday_order_qty": 3534,
+  "scores": [
+    {
+      "split": "validation",
+      "method": "recent_8w",
+      "actual": 105615,
+      "predicted": 102484,
+      "absolute_error": 38823,
+      "wape": 0.3675898309899162,
+      "mae": 404.40625,
+      "bias": 0.029645410216351843
+    },
+    {
+      "split": "validation",
+      "method": "seasonal_52w",
+      "actual": 105615,
+      "predicted": 118149,
+      "absolute_error": 53618,
+      "wape": 0.5076740993230129,
+      "mae": 558.5208333333334,
+      "bias": -0.11867632438574066
+    },
+    {
+      "split": "validation",
+      "method": "recent_median",
+      "actual": 105615,
+      "predicted": 82120,
+      "absolute_error": 34805,
+      "wape": 0.3295459925200019,
+      "mae": 362.5520833333333,
+      "bias": 0.22245893102305545
+    },
+    {
+      "split": "validation",
+      "method": "pooled_forest",
+      "actual": 105615,
+      "predicted": 120780,
+      "absolute_error": 42233,
+      "wape": 0.39987691142356674,
+      "mae": 439.9270833333333,
+      "bias": -0.1435875585854282
+    },
+    {
+      "split": "validation",
+      "method": "seasonal_blend",
+      "actual": 105615,
+      "predicted": 110314,
+      "absolute_error": 40171,
+      "wape": 0.38035316953084314,
+      "mae": 418.4479166666667,
+      "bias": -0.04449178620461109
+    },
+    {
+      "split": "test",
+      "method": "recent_8w",
+      "actual": 68399,
+      "predicted": 55038,
+      "absolute_error": 32017,
+      "wape": 0.4680916387666486,
+      "mae": 667.0208333333334,
+      "bias": 0.19533911314492902
+    },
+    {
+      "split": "test",
+      "method": "seasonal_52w",
+      "actual": 68399,
+      "predicted": 84956,
+      "absolute_error": 28985,
+      "wape": 0.4237635053144052,
+      "mae": 603.8541666666666,
+      "bias": -0.24206494246991916
+    },
+    {
+      "split": "test",
+      "method": "recent_median",
+      "actual": 68399,
+      "predicted": 45654,
+      "absolute_error": 32053,
+      "wape": 0.4686179622509101,
+      "mae": 667.7708333333334,
+      "bias": 0.3325341013757511
+    },
+    {
+      "split": "test",
+      "method": "pooled_forest",
+      "actual": 68399,
+      "predicted": 75023,
+      "absolute_error": 32698,
+      "wape": 0.47804792467726137,
+      "mae": 681.2083333333334,
+      "bias": -0.09684352110410971
+    },
+    {
+      "split": "test",
+      "method": "seasonal_blend",
+      "actual": 68399,
+      "predicted": 69995,
+      "absolute_error": 24046,
+      "wape": 0.35155484729308906,
+      "mae": 500.9583333333333,
+      "bias": -0.023333674468924984
+    }
+  ]
+}

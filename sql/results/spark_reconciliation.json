@@ -1,0 +1,15 @@
+{
+  "execution": "Local Apache Spark",
+  "spark_version": "3.5.7",
+  "retained_lines": 920175,
+  "invoices": 35198,
+  "observed_product_weeks": 188178,
+  "distinct_product_codes": 4681,
+  "observed_weeks": 102,
+  "units": 8850607,
+  "return_units": 262495,
+  "gross_pence": 1616196313,
+  "return_pence": 45792347,
+  "extra_rows": 0,
+  "missing_rows": 0
+}

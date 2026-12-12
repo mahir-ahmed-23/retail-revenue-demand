@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Test pricing and purchasing decisions for 24 products using historical UK retail sales. An independent case study by Mahir Ahmed."
+    />
+    <title>Retail revenue &amp; demand · Mahir Ahmed</title>
+    <style>
+      STYLES_PLACEHOLDER
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="top">
+          <span class="brand"
+            ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+            >Mahir Ahmed</span
+          >
+          <div class="resources">
+            <a
+              href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Report.pdf"
+              target="_blank"
+              rel="noopener"
+              >Power BI<span> report</span>
+              <svg
+                class="arrow"
+                aria-hidden="true"
+                width="12"
+                height="12"
+                viewBox="0 0 14 14"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  d="M2 12 12 2M3 2h9v9"
+                /></svg
+            ></a>
+            <a
+              href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Planner.xlsx"
+              download
+              >Excel<span> planner</span> ↓</a
+            >
+            <a
+              href="https://github.com/mahir-ahmed-23/retail-revenue-demand"
+              target="_blank"
+              rel="noopener"
+              >GitHub
+              <svg
+                class="arrow"
+                aria-hidden="true"
+                width="12"
+                height="12"
+                viewBox="0 0 14 14"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  d="M2 12 12 2M3 2h9v9"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <h1>Retail revenue &amp; demand</h1>
+        <p class="sub" id="subtitle">
+          UK retail · 24 products · 5 Dec 2011 – 1 Jan 2012
+        </p>
+        <div class="nav">
+          <nav aria-label="Analysis">
+            <button data-view="price" aria-pressed="true">Pricing</button>
+            <button data-view="order" aria-pressed="false">Inventory</button>
+            <button data-view="check" aria-pressed="false">Forecast</button>
+            <button data-view="funnel" aria-pressed="false">Web funnel</button>
+          </nav>
+          <button
+            id="reset"
+            title="Restore all defaults"
+            aria-label="Reset all scenarios"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript
+        >Enable JavaScript to test a scenario or open the
+        <a
+          href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Report.pdf"
+          >Power BI report</a
+        >.</noscript
+      >
+      <section id="price" aria-label="Promotion">
+        <div class="grid">
+          <aside class="box">
+            <h3>Promotion</h3>
+            <div class="controls">
+              <div>
+                <label for="item">Product</label
+                ><select id="item"></select>
+              </div>
+              <div>
+                <label for="discount" class="spread"
+                  >Discount <output id="disc"></output></label
+                ><input
+                  id="discount"
+                  type="range"
+                  min="0"
+                  max="40"
+                  value="10"
+                />
+                <div class="ticks"><span>0%</span><span>40%</span></div>
+              </div>
+              <div>
+                <label for="uplift" class="spread"
+                  >Volume lift <output id="up"></output></label
+                ><input id="uplift" type="range" min="0" max="80" value="20" />
+                <div class="ticks"><span>0%</span><span>80%</span></div>
+              </div>
+            </div>
+            <p class="divider note" id="detail"></p>
+            <p class="note">
+              Assumes stock is available. Excludes returns, marketing and
+              fulfilment.
+            </p>
+          </aside>
+          <div>
+            <div class="metrics" id="priceMetrics" aria-live="polite"></div>
+            <div class="box">
+              <div class="chartHead">
+                <p class="kicker">Four-week gross profit</p>
+                <h2 id="verdict"></h2>
+                <p class="note" id="tradeoff"></p>
+              </div>
+              <div id="profitBars"></div>
+              <div class="reason">
+                <div id="threshold"></div>
+                <button id="match" class="textButton">Test break-even →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box spacer">
+          <div class="spread">
+            <h3>Scenario comparison</h3>
+            <button class="action" id="tryOrder">Check inventory →</button>
+          </div>
+          <div class="tabular">
+            <table aria-label="Projected pricing outcomes">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Units</th>
+                  <th>Revenue</th>
+                  <th>Product cost</th>
+                  <th>Gross profit</th>
+                  <th>Margin</th>
+                </tr>
+              </thead>
+              <tbody id="comparison"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Prices and units round by product. Inventory always covers the full
+            range.
+          </p>
+        </div>
+      </section>
+      <section id="order" hidden aria-label="Order plan">
+        <div class="grid">
+          <aside class="box">
+            <h3>Order plan</h3>
+            <div class="controls">
+              <div>
+                <label for="mode">Scenario</label
+                ><select id="mode">
+                  <option value="base">Regular prices</option>
+                  <option value="promo">Promotion</option>
+                  <option value="holiday">Quiet holiday period</option>
+                </select>
+              </div>
+              <div>
+                <label for="cash" class="spread"
+                  >Budget <output id="cashLabel"></output></label
+                ><input
+                  id="cash"
+                  type="range"
+                  value="15173"
+                  min="0"
+                  max="75000"
+                />
+                <div class="ticks"><span>£0</span><span>£75,000</span></div>
+              </div>
+              <div>
+                <label for="safety" class="spread"
+                  >Buffer <output id="bufferLabel"></output></label
+                ><input id="safety" type="range" min="0" max="30" value="10" />
+                <div class="ticks"><span>0%</span><span>30%</span></div>
+              </div>
+            </div>
+            <p class="divider note" id="buyNote"></p>
+            <p class="note">
+              Stock, lead times, costs and budget are simulated.
+            </p>
+          </aside>
+          <div>
+            <div class="metrics" id="orderMetrics" aria-live="polite"></div>
+            <div class="box">
+              <p class="kicker">Delivery and demand</p>
+              <h2 id="buyTitle"></h2>
+              <div id="stockBars"></div>
+              <p class="note" id="funded"></p>
+              <div class="reason" id="lead"></div>
+            </div>
+          </div>
+        </div>
+        <div class="box spacer">
+          <div class="spread">
+            <h3>Purchase priorities · 24 products</h3>
+            <button id="download" class="action">Download CSV</button>
+          </div>
+          <p class="note">
+            Orders cover sales first, then the buffer. Products with the most
+            gross profit at risk come first. Early risk means stock could run
+            out before delivery.
+          </p>
+          <div
+            class="tabular"
+            tabindex="0"
+            aria-label="Scroll to view all order amounts"
+          >
+            <table id="orderRows" aria-label="Purchase priorities">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Product</th>
+                  <th>Sales plan</th>
+                  <th>Stock</th>
+                  <th>Lead days</th>
+                  <th>Buffer</th>
+                  <th>Order</th>
+                  <th>Spend</th>
+                  <th>Gap</th>
+                  <th>Profit at risk</th>
+                </tr>
+              </thead>
+              <tbody id="orders"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="check" hidden aria-label="Forecast review">
+        <div class="grid">
+          <aside class="box">
+            <h3>Forecast method</h3>
+            <label for="testItem">Product</label
+            ><select id="testItem"></select>
+            <p class="divider note">
+              We used four periods to select the method and two later periods to
+              test it.
+            </p>
+            <p class="note">
+              The forecast uses four times the median of the previous eight
+              weeks. The baseline uses their mean.
+            </p>
+          </aside>
+          <div>
+            <div class="metrics" id="checkMetrics"></div>
+            <div class="box">
+              <p class="kicker">Units sold by four-week period</p>
+              <h2>Where did the forecast miss?</h2>
+              <div class="key spacer">
+                <span><i style="background: #2f5365"></i>Actual</span
+                ><span><i style="background: #087564"></i>Forecast</span
+                ><span><i style="background: #fff0de"></i>Final test</span>
+              </div>
+              <div class="spark" id="periods"></div>
+              <p class="note">
+                Actual units above each pair, forecast below. Dates mark the
+                start of each period in 2011.
+              </p>
+              <div class="reason" id="testNote"></div>
+            </div>
+          </div>
+        </div>
+        <div class="box spacer">
+          <h3>Method selection · all 24 products</h3>
+          <p class="note">
+            Weighted absolute percentage error (WAPE) divides the sum of
+            absolute product-level misses by total units sold. Lower is better.
+          </p>
+          <div class="tabular">
+            <table aria-label="Forecast errors">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Validation WAPE</th>
+                  <th>Test WAPE</th>
+                  <th>Test absolute error</th>
+                </tr>
+              </thead>
+              <tbody id="methods"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            The blend performed best on the final test. Switching to it now
+            would require a new independent test.
+          </p>
+        </div>
+      </section>
+      <section id="funnel" hidden aria-label="Separate Google sample">
+        <div class="split">
+          <div class="box">
+            <p class="kicker">Google Analytics 4</p>
+            <h2>Where do visitors leave?</h2>
+            <p class="note">
+              Sessions reaching each step in order on 31 January 2021.
+            </p>
+            <div id="funnelBars" class="spacer"></div>
+            <div class="reason" id="funnelNote"></div>
+          </div>
+          <div class="box">
+            <p class="kicker">Investigation plan</p>
+            <h2>Check the path to the cart</h2>
+            <p class="spacer">
+              Check cart tracking by device. Then review where shoppers see the
+              price and stock status.
+            </p>
+            <div class="tabular">
+              <table aria-label="GA4 stage drop">
+                <thead>
+                  <tr>
+                    <th>Transition</th>
+                    <th>Lost sessions</th>
+                    <th>Drop</th>
+                  </tr>
+                </thead>
+                <tbody id="funnelRows"></tbody>
+              </table>
+            </div>
+            <p class="divider note" id="eventNote"></p>
+            <p class="note">
+              Sessions may cross midnight or include multiple products. Missing
+              transaction IDs limit order counts. This store is separate from
+              the UK forecast.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <p>
+        Historical sales · Simulated costs, demand changes and orders
+        <a
+          class="brief"
+          href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Brief.pdf"
+          target="_blank"
+          rel="noopener"
+          >Decision brief
+          <svg
+            class="arrow"
+            aria-hidden="true"
+            width="12"
+            height="12"
+            viewBox="0 0 14 14"
+          >
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              d="M2 12 12 2M3 2h9v9"
+            /></svg
+        ></a>
+      </p>
+      <p>
+        Retail data adapted from D. Chen,
+        <a href="https://doi.org/10.24432/C5CG6D">Online Retail II</a>, UCI
+        (2012),
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Separate funnel from the
+        <a
+          href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset"
+          >Google Analytics sample</a
+        >.
+      </p>
+    </footer>
+    <script>
+      "use strict";
+      const data = PAYLOAD_PLACEHOLDER;
+      SCRIPT_PLACEHOLDER;
+    </script>
+  </body>
+</html>

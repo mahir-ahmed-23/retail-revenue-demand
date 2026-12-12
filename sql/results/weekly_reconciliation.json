@@ -1,0 +1,51 @@
+{
+  "execution": "DuckDB after SQLGlot dialect conversion, without cloud execution",
+  "duckdb": "2.0.1",
+  "sqlglot": "28.0.0",
+  "fixture": {
+    "totals": {
+      "retained_lines": 8,
+      "invoices": 4,
+      "observed_product_weeks": 4,
+      "distinct_product_codes": 3,
+      "observed_weeks": 2,
+      "units": 11,
+      "return_units": 2,
+      "gross_pence": 2050,
+      "return_pence": 400
+    },
+    "local_checks": {
+      "bigquery": {
+        "extra_rows": 0,
+        "missing_rows": 0
+      },
+      "databricks": {
+        "extra_rows": 0,
+        "missing_rows": 0
+      }
+    }
+  },
+  "uci": {
+    "totals": {
+      "retained_lines": 920175,
+      "invoices": 35198,
+      "observed_product_weeks": 188178,
+      "distinct_product_codes": 4681,
+      "observed_weeks": 102,
+      "units": 8850607,
+      "return_units": 262495,
+      "gross_pence": 1616196313,
+      "return_pence": 45792347
+    },
+    "local_checks": {
+      "bigquery": {
+        "extra_rows": 0,
+        "missing_rows": 0
+      },
+      "databricks": {
+        "extra_rows": 0,
+        "missing_rows": 0
+      }
+    }
+  }
+}

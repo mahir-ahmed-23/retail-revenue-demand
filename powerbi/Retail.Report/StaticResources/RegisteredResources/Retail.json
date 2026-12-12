@@ -1,0 +1,16 @@
+{
+  "name": "Retail | Harbour",
+  "dataColors": [
+    "#006E68",
+    "#AE492B",
+    "#375997",
+    "#AB7611",
+    "#4D7797",
+    "#733A6D",
+    "#4F7731",
+    "#714E39"
+  ],
+  "foreground": "#102D42",
+  "background": "#FFFFFF",
+  "tableAccent": "#006E68"
+}

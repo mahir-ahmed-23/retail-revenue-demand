@@ -1,0 +1,194 @@
+DEFINE
+    // 01 Sales
+    MEASURE 'Products'[Gross sales] =
+        SUM ( 'WeeklySales'[gross_sales] )
+
+    MEASURE 'Products'[Cancellations] =
+        SUM ( 'WeeklySales'[return_value] )
+
+    MEASURE 'Products'[Net sales] =
+        [Gross sales] - [Cancellations]
+
+    MEASURE 'Products'[Cancelled share] =
+        DIVIDE ( [Cancellations], [Gross sales] )
+
+    MEASURE 'Products'[Sold units] =
+        SUM ( 'WeeklySales'[units] )
+
+    // 02 Forecast
+    MEASURE 'Products'[Actual units] =
+        SUM ( 'Backtest'[actual] )
+
+    MEASURE 'Products'[Model units] =
+        SUM ( 'Backtest'[forecast] )
+
+    MEASURE 'Products'[Baseline units] =
+        SUM ( 'Backtest'[baseline] )
+
+    MEASURE 'Products'[WAPE] =
+        DIVIDE (
+            SUMX ( 'Backtest', ABS ( 'Backtest'[error] ) ),
+            [Actual units]
+        )
+
+    MEASURE 'Products'[Baseline WAPE] =
+        DIVIDE (
+            SUMX ( 'Backtest', ABS ( 'Backtest'[actual] - 'Backtest'[baseline] ) ),
+            [Actual units]
+        )
+
+    MEASURE 'Products'[Validation WAPE] =
+        CALCULATE ( [WAPE], 'Backtest'[split] = "validation" )
+
+    MEASURE 'Products'[Test WAPE] =
+        CALCULATE ( [WAPE], 'Backtest'[split] = "test" )
+
+    MEASURE 'Products'[Test baseline] =
+        CALCULATE ( [Baseline WAPE], 'Backtest'[split] = "test" )
+
+    MEASURE 'Products'[Next four weeks] =
+        SUM ( 'Products'[forecast] )
+
+    MEASURE 'Products'[Low case] =
+        SUM ( 'Products'[low] )
+
+    MEASURE 'Products'[High case] =
+        SUM ( 'Products'[high] )
+
+    // 03 Promotion
+    MEASURE 'Products'[Discount rate] =
+        DIVIDE ( SELECTEDVALUE ( 'DiscountChoice'[pct], 10 ), 100 )
+
+    MEASURE 'Products'[Volume growth] =
+        DIVIDE ( SELECTEDVALUE ( 'GrowthChoice'[pct], 20 ), 100 )
+
+    MEASURE 'Products'[Regular revenue] =
+        SUMX ( 'Products', 'Products'[forecast] * 'Products'[price] )
+
+    MEASURE 'Products'[Promo revenue] =
+        VAR CutPct = SELECTEDVALUE ( 'DiscountChoice'[pct], 10 )
+        VAR GrowthPct = SELECTEDVALUE ( 'GrowthChoice'[pct], 20 )
+        RETURN
+            SUMX (
+                'Products',
+                VAR Pence = ROUND ( 'Products'[price] * 100, 0 )
+                VAR PromoPence = QUOTIENT ( Pence * ( 100 - CutPct ) + 50, 100 )
+                VAR PromoQty = QUOTIENT ( 'Products'[forecast] * ( 100 + GrowthPct ) + 50, 100 )
+                RETURN DIVIDE ( PromoQty * PromoPence, 100 )
+            )
+
+    MEASURE 'Products'[Regular profit] =
+        SUMX (
+            'Products',
+            'Products'[forecast] * ( 'Products'[price] - 'Products'[unit_cost] )
+        )
+
+    MEASURE 'Products'[Promo units] =
+        VAR GrowthPct = SELECTEDVALUE ( 'GrowthChoice'[pct], 20 )
+        RETURN
+            SUMX (
+                'Products',
+                QUOTIENT ( 'Products'[forecast] * ( 100 + GrowthPct ) + 50, 100 )
+            )
+
+    MEASURE 'Products'[Promo profit] =
+        VAR CutPct = SELECTEDVALUE ( 'DiscountChoice'[pct], 10 )
+        VAR GrowthPct = SELECTEDVALUE ( 'GrowthChoice'[pct], 20 )
+        RETURN
+            SUMX (
+                'Products',
+                VAR Pence = ROUND ( 'Products'[price] * 100, 0 )
+                VAR CostPence = ROUND ( 'Products'[unit_cost] * 100, 0 )
+                VAR PromoPence = QUOTIENT ( Pence * ( 100 - CutPct ) + 50, 100 )
+                VAR PromoQty = QUOTIENT ( 'Products'[forecast] * ( 100 + GrowthPct ) + 50, 100 )
+                RETURN DIVIDE ( PromoQty * ( PromoPence - CostPence ), 100 )
+            )
+
+    MEASURE 'Products'[Profit change] =
+        [Promo profit] - [Regular profit]
+
+    MEASURE 'Products'[Profit change pct] =
+        DIVIDE ( [Profit change], [Regular profit] )
+
+    // 04 Replenishment
+    MEASURE 'Products'[In stock] =
+        SUM ( 'Products'[on_hand] )
+
+    MEASURE 'Products'[Need incl buffer] =
+        SUM ( 'Products'[need] )
+
+    MEASURE 'Products'[Order units] =
+        SUM ( 'Products'[order_qty] )
+
+    MEASURE 'Products'[Order spend] =
+        SUM ( 'Products'[order_cost] )
+
+    MEASURE 'Products'[Unfilled units] =
+        SUM ( 'Products'[shortfall] )
+
+    MEASURE 'Products'[Profit at risk] =
+        SUM ( 'Products'[profit_at_risk] )
+
+    MEASURE 'Products'[Early risk SKUs] =
+        COUNTROWS (
+            FILTER ( 'Products', 'Products'[on_hand] * 28 < 'Products'[forecast] * 'Products'[lead_days] )
+        ) + 0
+
+    MEASURE 'Products'[Total budget] =
+        VAR FullNeedPence =
+            SUMX ( ALL ( 'Products' ), 'Products'[need] * ROUND ( 'Products'[unit_cost] * 100, 0 ) )
+        RETURN
+            QUOTIENT ( FullNeedPence * 75, 10000 )
+
+    MEASURE 'Products'[Portfolio spend] =
+        CALCULATE ( [Order spend], REMOVEFILTERS ( 'Products' ) )
+
+    MEASURE 'Products'[Holiday order] =
+        SUM ( 'HolidayCase'[order_qty] )
+
+    MEASURE 'Products'[Holiday spend] =
+        SUM ( 'HolidayCase'[order_cost] )
+
+    MEASURE 'Products'[Budget left] =
+        [Total budget] - [Portfolio spend]
+
+EVALUATE
+ROW (
+    "Gross sales", [Gross sales],
+    "Cancellations", [Cancellations],
+    "Net sales", [Net sales],
+    "Cancelled share", [Cancelled share],
+    "Sold units", [Sold units],
+    "Actual units", [Actual units],
+    "Model units", [Model units],
+    "Baseline units", [Baseline units],
+    "WAPE", [WAPE],
+    "Baseline WAPE", [Baseline WAPE],
+    "Validation WAPE", [Validation WAPE],
+    "Test WAPE", [Test WAPE],
+    "Test baseline", [Test baseline],
+    "Next four weeks", [Next four weeks],
+    "Low case", [Low case],
+    "High case", [High case],
+    "Discount rate", [Discount rate],
+    "Volume growth", [Volume growth],
+    "Regular revenue", [Regular revenue],
+    "Promo revenue", [Promo revenue],
+    "Regular profit", [Regular profit],
+    "Promo units", [Promo units],
+    "Promo profit", [Promo profit],
+    "Profit change", [Profit change],
+    "Profit change pct", [Profit change pct],
+    "In stock", [In stock],
+    "Need incl buffer", [Need incl buffer],
+    "Order units", [Order units],
+    "Order spend", [Order spend],
+    "Unfilled units", [Unfilled units],
+    "Profit at risk", [Profit at risk],
+    "Early risk SKUs", [Early risk SKUs],
+    "Total budget", [Total budget],
+    "Portfolio spend", [Portfolio spend],
+    "Holiday order", [Holiday order],
+    "Holiday spend", [Holiday spend],
+    "Budget left", [Budget left]
+)

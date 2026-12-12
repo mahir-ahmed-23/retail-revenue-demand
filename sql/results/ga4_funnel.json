@@ -1,0 +1,56 @@
+{
+  "source": "Google Cloud Lakehouse, GA4 obfuscated sample ecommerce",
+  "date": "2021-01-31",
+  "url": "https://storage.googleapis.com/lakehouse-public-data/ga4_obfuscated_sample_ecommerce/events_20210131/1nwbba6a9sdeqcm2/data/00000-0-71894f14-e510-4ea1-b5ff-9fc83f0b92d7-0-00001.parquet",
+  "sha256": "97d494888388ae9ba780d0bfa195abfc4ae044d95c4f55c54067d3585d8fa618",
+  "execution": "DuckDB on Google Parquet, verified with a separate Python event scan",
+  "bigquery_service_run": false,
+  "counts": {
+    "source_events": 26489,
+    "valid_events": 26489,
+    "observed_visitor_ids": 2546,
+    "purchase_events": 19,
+    "purchase_events_missing_id": 19,
+    "identifiable_order_ids": 0,
+    "repeated_purchase_ids_beyond_first": 0,
+    "sessions": 2849,
+    "purchase_sessions_any_path": 18,
+    "product_view": 571,
+    "add_to_cart": 95,
+    "begin_checkout": 43,
+    "purchase": 16
+  },
+  "transitions": [
+    {
+      "from": "product_view",
+      "to": "add_to_cart",
+      "starting_sessions": 571,
+      "continuing_sessions": 95,
+      "lost_sessions": 476,
+      "drop_pct": 83.36
+    },
+    {
+      "from": "add_to_cart",
+      "to": "begin_checkout",
+      "starting_sessions": 95,
+      "continuing_sessions": 43,
+      "lost_sessions": 52,
+      "drop_pct": 54.74
+    },
+    {
+      "from": "begin_checkout",
+      "to": "purchase",
+      "starting_sessions": 43,
+      "continuing_sessions": 16,
+      "lost_sessions": 27,
+      "drop_pct": 62.79
+    }
+  ],
+  "view_to_purchase_pct": 2.8,
+  "limits": [
+    "Observed session keys on a single day. Sessions may cross the daily boundary.",
+    "Only strictly increasing timestamps qualify. Product identity may change within a session.",
+    "Purchase events lack usable transaction IDs. Unique order and revenue claims are excluded.",
+    "This Google sample is separate from UCI retail sales."
+  ]
+}

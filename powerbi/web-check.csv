@@ -1,0 +1,15 @@
+check,observed,unit
+Product count,24,products
+Weekly rows,2496,product_weeks
+Test and validation rows,144,product_periods
+Test WAPE %,46.86,percent
+Baseline %,46.81,percent
+Default change,-2702.54,GBP
+Zero offer,0,GBP
+Regular spend,15172.83,GBP
+Quiet spend,2804.39,GBP
+Item 22197 spend,5982.27,GBP
+Item 22197 quiet,1847.69,GBP
+Item 22197 budget,15173,GBP
+Item 22197 sales,77585,units
+Item 22197 tests,6,periods
