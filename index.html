@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Test pricing and purchasing decisions for 24 products using historical UK retail sales. An independent case study by Mahir Ahmed."
+    />
+    <title>Retail revenue &amp; demand · Mahir Ahmed</title>
+    <style>
+      :root {
+  --ink: #102d38;
+  --muted: #506570;
+  --line: #dce4e3;
+  --teal: #087564;
+  --aqua: #087564;
+  --pale: #e2f2eb;
+  --ochre: #d08b3a;
+  --rust: #ae422d;
+  --paper: #f5f7f7;
+  --white: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.wrap {
+  width: min(1120px, 93%);
+  margin: auto;
+}
+.top,
+.spread,
+.ticks,
+.nav,
+nav,
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.top {
+  padding: 20px 0;
+  font-size: 15px;
+  font-weight: 650;
+  border-bottom: 1px solid var(--line);
+}
+.resources {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.resources a,
+.brief {
+  color: var(--teal);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.resources a:hover,
+.brief:hover {
+  text-decoration: underline;
+}
+.brief {
+  float: right;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mark {
+  display: flex;
+  gap: 3px;
+  height: 23px;
+  align-items: end;
+}
+.mark i {
+  width: 5px;
+  background: var(--aqua);
+  height: 50%;
+  border-radius: 2px 2px 0 0;
+}
+.mark i:nth-child(2) {
+  height: 100%;
+}
+.mark i:last-child {
+  height: 72%;
+  background: var(--ochre);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.15;
+  font-weight: 640;
+  letter-spacing: -0.046em;
+  margin: 22px 0 5px;
+}
+.sub {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+button,
+select {
+  background: white;
+  border: 1px solid #b7c9c7;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 100%;
+}
+button:hover,
+select:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #d2780e;
+  outline-offset: 2px;
+}
+nav {
+  gap: 30px;
+}
+nav button,
+#reset,
+.textButton {
+  border: 0;
+  color: var(--muted);
+  background: none;
+  padding: 12px 0;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 550;
+  border-radius: 0;
+}
+nav button {
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+nav button[aria-pressed="true"],
+nav button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+#reset {
+  font-size: 14px;
+}
+.textButton {
+  padding: 4px;
+  font-size: 13px;
+  color: var(--teal);
+  font-weight: 650;
+}
+.textButton:hover {
+  text-decoration: underline;
+}
+main {
+  padding: 22px 0 4px;
+}
+section[hidden] {
+  display: none !important;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 29fr) minmax(0, 71fr);
+  gap: 20px;
+}
+.grid > *,
+.split > * {
+  min-width: 0;
+}
+.box,
+.metrics {
+  padding: 20px 23px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+aside {
+  align-self: start;
+}
+.kicker {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 7px;
+}
+h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.036em;
+  font-weight: 630;
+}
+h3 {
+  font-size: 17px;
+  line-height: 1.3;
+}
+p {
+  color: var(--muted);
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 17px;
+}
+select {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 7px;
+  text-overflow: ellipsis;
+}
+output {
+  font-size: 18px;
+  color: var(--teal);
+  font-weight: 700;
+}
+input[type="range"] {
+  display: block;
+  margin: 11px 0 1px;
+  width: 100%;
+  height: 18px;
+}
+.ticks,
+.note,
+small,
+footer {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ticks {
+  font-size: 12px;
+}
+.divider {
+  padding-top: 17px;
+  margin-top: 19px;
+  border-top: 1px solid var(--line);
+}
+.pill {
+  display: inline-block;
+  background: var(--pale);
+  color: #0b6355;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.note {
+  margin-top: 8px;
+}
+.spacer {
+  margin-top: 19px;
+}
+.muted {
+  color: var(--muted);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 16px;
+  padding: 17px 0;
+}
+.metric {
+  padding: 0 23px;
+  border-right: 1px solid var(--line);
+}
+.metric:last-child {
+  border-right: 0;
+}
+.metric > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.metric b {
+  display: block;
+  font-size: clamp(21px, 2.1vw, 28px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+  margin: 2px 0;
+}
+.metric small {
+  line-height: 1.35;
+  display: block;
+}
+.bad {
+  color: var(--rust);
+}
+.good {
+  color: var(--teal);
+}
+.reason {
+  background: #e9f5f0;
+
+  border-radius: 7px;
+  padding: 14px 17px;
+  margin-top: 20px;
+}
+.reason.warn {
+  background: #fbf4e9;
+}
+#price .reason {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+}
+.reason h3 {
+  font-size: 15px;
+}
+.reason p {
+  font-size: 14px;
+  color: #344d54;
+  margin-top: 4px;
+}
+.chartHead h2 {
+  margin-bottom: 4px;
+}
+.row {
+  margin-top: 16px;
+}
+.row .spread {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.track {
+  height: 14px;
+  border-radius: 3px;
+  background: #eef2f1;
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--teal);
+}
+.bar.reg {
+  background: #2f5365;
+}
+.bar.alt {
+  background: #ce8842;
+}
+a {
+  color: #076355;
+  text-underline-offset: 3px;
+}
+.tabular {
+  overflow-x: auto;
+  margin: 14px 0 1px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: right;
+}
+th,
+td {
+  padding: 11px;
+  border-bottom: 1px solid #e1e9e6;
+}
+th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 650;
+  background: #f3f6f5;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  padding-left: 10px;
+}
+tr:last-child td {
+  border: 0;
+}
+tr:hover td,
+tr.recommended {
+  background: #edf6f3;
+}
+td small {
+  font-size: 12px;
+}
+td strong {
+  font-weight: 600;
+}
+#orderRows td:nth-child(2),
+#orderRows th:nth-child(2) {
+  text-align: left;
+}
+button.action {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+  white-space: nowrap;
+}
+button.action:hover {
+  background: #0a594f;
+}
+.hint {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+.flag {
+  display: inline-block;
+  color: #93411c;
+  background: #fbf4e9;
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 2px 6px;
+  margin-left: 6px;
+}
+.key {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+.key i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.spark {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  text-align: center;
+  margin: 13px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.group {
+  padding: 10px 3px 8px;
+  border-radius: 6px;
+}
+.group.test {
+  background: #fff2df;
+}
+.pair {
+  display: flex;
+  gap: 3px;
+  align-items: end;
+  justify-content: center;
+  height: 140px;
+  border-bottom: 1px solid #b3c7ca;
+  margin: 8px 0 4px;
+}
+.pair i {
+  background: #2f5365;
+  width: min(24px, 32%);
+  border-radius: 3px 3px 0 0;
+}
+.pair i + i {
+  background: var(--teal);
+}
+.spark b {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+footer {
+  margin-top: 18px;
+  padding: 19px 0 27px;
+  border-top: 1px solid var(--line);
+}
+footer p + p {
+  margin-top: 6px;
+}
+@media (max-width: 940px) {
+  .box {
+    padding: 19px;
+  }
+  .metric {
+    padding: 0 13px;
+  }
+  .grid {
+    grid-template-columns: minmax(213px, 30fr) minmax(0, 70fr);
+    gap: 13px;
+  }
+  .metrics {
+    padding: 13px 0;
+  }
+  .metric b {
+    font-size: 20px;
+  }
+  .spark b {
+    font-size: 12px;
+  }
+  nav {
+    gap: 22px;
+  }
+}
+@media (max-width: 770px) {
+  .grid,
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 23px;
+  }
+  .controls > :first-child:nth-last-child(3) {
+    grid-column: span 2;
+  }
+  .controls label {
+    margin-top: 13px;
+  }
+  .resources {
+    gap: 16px;
+  }
+  .resources a {
+    font-size: 13px;
+  }
+  .top {
+    padding: 15px 0;
+    font-size: 14px;
+  }
+  nav {
+    gap: 17px;
+  }
+  nav button,
+  #reset {
+    font-size: 14px;
+  }
+  .sub {
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin-top: 17px;
+  }
+  .wrap {
+    width: 94%;
+  }
+  main {
+    padding-top: 14px;
+  }
+  .divider {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .spacer {
+    margin-top: 14px;
+  }
+  h2 {
+    font-size: 26px;
+  }
+  .metric b {
+    font-size: 23px;
+  }
+}
+@media (max-width: 565px) {
+  .resources span {
+    display: none;
+  }
+  .resources {
+    gap: 11px;
+  }
+  .resources a {
+    font-size: 12px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .mark {
+    height: 18px;
+    gap: 2px;
+  }
+  .mark i {
+    width: 4px;
+  }
+  .top {
+    gap: 5px;
+  }
+  .brief {
+    float: none;
+    display: block;
+    margin-top: 6px;
+  }
+  .nav {
+    gap: 14px;
+  }
+  nav {
+    flex: 1;
+    gap: 0;
+    justify-content: space-between;
+  }
+  nav button,
+  #reset {
+    font-size: 13px;
+  }
+  .sub {
+    font-size: 13px;
+  }
+  .box {
+    padding: 16px;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 12px 0;
+  }
+  .metric {
+    padding: 0 14px;
+  }
+  .metric:first-child {
+    grid-column: 1/-1;
+    border-right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .metric:first-child small {
+    display: none;
+  }
+  #orderMetrics .metric:first-child {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  #orderMetrics .metric:first-child small {
+    display: block;
+    grid-column: 1/-1;
+  }
+  .arrow {
+    width: 10px;
+    height: 10px;
+  }
+  .metric b {
+    font-size: 20px;
+  }
+  .metric small {
+    font-size: 12px;
+  }
+  .metric:first-child b {
+    font-size: 23px;
+  }
+  #price .reason {
+    display: block;
+  }
+  .textButton {
+    padding: 5px 0 0;
+  }
+  .tabular {
+    margin-right: -8px;
+  }
+  .controls .ticks {
+    font-size: 11px;
+  }
+  .spark {
+    gap: 1px;
+    font-size: 10px;
+  }
+  .group {
+    padding: 7px 1px;
+  }
+  .spark b {
+    font-size: 10px;
+  }
+  .pair {
+    height: 115px;
+  }
+  .controls {
+    gap: 4px 15px;
+  }
+  .controls label {
+    font-size: 13px;
+  }
+  .spread {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  label.spread {
+    display: block;
+  }
+  output {
+    font-size: 16px;
+  }
+  .action {
+    margin-top: 4px;
+  }
+  .row .spread {
+    font-size: 13px;
+  }
+  .pill {
+    font-size: 11px;
+  }
+  .controls select {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 365px) {
+  nav button {
+    font-size: 11px;
+  }
+  .resources {
+    gap: 7px;
+  }
+  .resources a {
+    font-size: 11px;
+  }
+  .brand {
+    font-size: 12px;
+  }
+  .nav {
+    gap: 9px;
+  }
+  #reset {
+    font-size: 11px;
+  }
+  .controls {
+    gap: 2px 12px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  .sub {
+    font-size: 12px;
+  }
+  .metric b {
+    font-size: 18px;
+  }
+  .spark {
+    font-size: 9px;
+  }
+  .spark b {
+    font-size: 9px;
+  }
+}
+@media print {
+  header {
+    background: white;
+    color: var(--ink);
+  }
+  .sub,
+  .top {
+    color: var(--ink);
+  }
+  .resources,
+  .nav,
+  button,
+  aside input,
+  .ticks {
+    display: none;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .box,
+  .metric {
+    break-inside: avoid;
+  }
+  .tabular {
+    overflow: visible;
+  }
+  table {
+    font-size: 10px;
+    white-space: normal;
+  }
+  th,
+  td {
+    padding: 4px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="top">
+          <span class="brand"
+            ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+            >Mahir Ahmed</span
+          >
+          <div class="resources">
+            <a
+              href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Report.pdf"
+              target="_blank"
+              rel="noopener"
+              >Power BI<span> report</span>
+              <svg
+                class="arrow"
+                aria-hidden="true"
+                width="12"
+                height="12"
+                viewBox="0 0 14 14"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  d="M2 12 12 2M3 2h9v9"
+                /></svg
+            ></a>
+            <a
+              href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Planner.xlsx"
+              download
+              >Excel<span> planner</span> ↓</a
+            >
+            <a
+              href="https://github.com/mahir-ahmed-23/retail-revenue-demand"
+              target="_blank"
+              rel="noopener"
+              >GitHub
+              <svg
+                class="arrow"
+                aria-hidden="true"
+                width="12"
+                height="12"
+                viewBox="0 0 14 14"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  d="M2 12 12 2M3 2h9v9"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <h1>Retail revenue &amp; demand</h1>
+        <p class="sub" id="subtitle">
+          UK retail · 24 products · 5 Dec 2011 – 1 Jan 2012
+        </p>
+        <div class="nav">
+          <nav aria-label="Analysis">
+            <button data-view="price" aria-pressed="true">Pricing</button>
+            <button data-view="order" aria-pressed="false">Inventory</button>
+            <button data-view="check" aria-pressed="false">Forecast</button>
+            <button data-view="funnel" aria-pressed="false">Web funnel</button>
+          </nav>
+          <button
+            id="reset"
+            title="Restore all defaults"
+            aria-label="Reset all scenarios"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript
+        >Enable JavaScript to test a scenario or open the
+        <a
+          href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Report.pdf"
+          >Power BI report</a
+        >.</noscript
+      >
+      <section id="price" aria-label="Promotion">
+        <div class="grid">
+          <aside class="box">
+            <h3>Promotion</h3>
+            <div class="controls">
+              <div>
+                <label for="item">Product</label
+                ><select id="item"></select>
+              </div>
+              <div>
+                <label for="discount" class="spread"
+                  >Discount <output id="disc"></output></label
+                ><input
+                  id="discount"
+                  type="range"
+                  min="0"
+                  max="40"
+                  value="10"
+                />
+                <div class="ticks"><span>0%</span><span>40%</span></div>
+              </div>
+              <div>
+                <label for="uplift" class="spread"
+                  >Volume lift <output id="up"></output></label
+                ><input id="uplift" type="range" min="0" max="80" value="20" />
+                <div class="ticks"><span>0%</span><span>80%</span></div>
+              </div>
+            </div>
+            <p class="divider note" id="detail"></p>
+            <p class="note">
+              Assumes stock is available. Excludes returns, marketing and
+              fulfilment.
+            </p>
+          </aside>
+          <div>
+            <div class="metrics" id="priceMetrics" aria-live="polite"></div>
+            <div class="box">
+              <div class="chartHead">
+                <p class="kicker">Four-week gross profit</p>
+                <h2 id="verdict"></h2>
+                <p class="note" id="tradeoff"></p>
+              </div>
+              <div id="profitBars"></div>
+              <div class="reason">
+                <div id="threshold"></div>
+                <button id="match" class="textButton">Test break-even →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box spacer">
+          <div class="spread">
+            <h3>Scenario comparison</h3>
+            <button class="action" id="tryOrder">Check inventory →</button>
+          </div>
+          <div class="tabular">
+            <table aria-label="Projected pricing outcomes">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Units</th>
+                  <th>Revenue</th>
+                  <th>Product cost</th>
+                  <th>Gross profit</th>
+                  <th>Margin</th>
+                </tr>
+              </thead>
+              <tbody id="comparison"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Prices and units round by product. Inventory always covers the full
+            range.
+          </p>
+        </div>
+      </section>
+      <section id="order" hidden aria-label="Order plan">
+        <div class="grid">
+          <aside class="box">
+            <h3>Order plan</h3>
+            <div class="controls">
+              <div>
+                <label for="mode">Scenario</label
+                ><select id="mode">
+                  <option value="base">Regular prices</option>
+                  <option value="promo">Promotion</option>
+                  <option value="holiday">Quiet holiday period</option>
+                </select>
+              </div>
+              <div>
+                <label for="cash" class="spread"
+                  >Budget <output id="cashLabel"></output></label
+                ><input
+                  id="cash"
+                  type="range"
+                  value="15173"
+                  min="0"
+                  max="75000"
+                />
+                <div class="ticks"><span>£0</span><span>£75,000</span></div>
+              </div>
+              <div>
+                <label for="safety" class="spread"
+                  >Buffer <output id="bufferLabel"></output></label
+                ><input id="safety" type="range" min="0" max="30" value="10" />
+                <div class="ticks"><span>0%</span><span>30%</span></div>
+              </div>
+            </div>
+            <p class="divider note" id="buyNote"></p>
+            <p class="note">
+              Stock, lead times, costs and budget are simulated.
+            </p>
+          </aside>
+          <div>
+            <div class="metrics" id="orderMetrics" aria-live="polite"></div>
+            <div class="box">
+              <p class="kicker">Delivery and demand</p>
+              <h2 id="buyTitle"></h2>
+              <div id="stockBars"></div>
+              <p class="note" id="funded"></p>
+              <div class="reason" id="lead"></div>
+            </div>
+          </div>
+        </div>
+        <div class="box spacer">
+          <div class="spread">
+            <h3>Purchase priorities · 24 products</h3>
+            <button id="download" class="action">Download CSV</button>
+          </div>
+          <p class="note">
+            Orders cover sales first, then the buffer. Products with the most
+            gross profit at risk come first. Early risk means stock could run
+            out before delivery.
+          </p>
+          <div
+            class="tabular"
+            tabindex="0"
+            aria-label="Scroll to view all order amounts"
+          >
+            <table id="orderRows" aria-label="Purchase priorities">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Product</th>
+                  <th>Sales plan</th>
+                  <th>Stock</th>
+                  <th>Lead days</th>
+                  <th>Buffer</th>
+                  <th>Order</th>
+                  <th>Spend</th>
+                  <th>Gap</th>
+                  <th>Profit at risk</th>
+                </tr>
+              </thead>
+              <tbody id="orders"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="check" hidden aria-label="Forecast review">
+        <div class="grid">
+          <aside class="box">
+            <h3>Forecast method</h3>
+            <label for="testItem">Product</label
+            ><select id="testItem"></select>
+            <p class="divider note">
+              We used four periods to select the method and two later periods to
+              test it.
+            </p>
+            <p class="note">
+              The forecast uses four times the median of the previous eight
+              weeks. The baseline uses their mean.
+            </p>
+          </aside>
+          <div>
+            <div class="metrics" id="checkMetrics"></div>
+            <div class="box">
+              <p class="kicker">Units sold by four-week period</p>
+              <h2>Where did the forecast miss?</h2>
+              <div class="key spacer">
+                <span><i style="background: #2f5365"></i>Actual</span
+                ><span><i style="background: #087564"></i>Forecast</span
+                ><span><i style="background: #fff0de"></i>Final test</span>
+              </div>
+              <div class="spark" id="periods"></div>
+              <p class="note">
+                Actual units above each pair, forecast below. Dates mark the
+                start of each period in 2011.
+              </p>
+              <div class="reason" id="testNote"></div>
+            </div>
+          </div>
+        </div>
+        <div class="box spacer">
+          <h3>Method selection · all 24 products</h3>
+          <p class="note">
+            Weighted absolute percentage error (WAPE) divides the sum of
+            absolute product-level misses by total units sold. Lower is better.
+          </p>
+          <div class="tabular">
+            <table aria-label="Forecast errors">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Validation WAPE</th>
+                  <th>Test WAPE</th>
+                  <th>Test absolute error</th>
+                </tr>
+              </thead>
+              <tbody id="methods"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            The blend performed best on the final test. Switching to it now
+            would require a new independent test.
+          </p>
+        </div>
+      </section>
+      <section id="funnel" hidden aria-label="Separate Google sample">
+        <div class="split">
+          <div class="box">
+            <p class="kicker">Google Analytics 4</p>
+            <h2>Where do visitors leave?</h2>
+            <p class="note">
+              Sessions reaching each step in order on 31 January 2021.
+            </p>
+            <div id="funnelBars" class="spacer"></div>
+            <div class="reason" id="funnelNote"></div>
+          </div>
+          <div class="box">
+            <p class="kicker">Investigation plan</p>
+            <h2>Check the path to the cart</h2>
+            <p class="spacer">
+              Check cart tracking by device. Then review where shoppers see the
+              price and stock status.
+            </p>
+            <div class="tabular">
+              <table aria-label="GA4 stage drop">
+                <thead>
+                  <tr>
+                    <th>Transition</th>
+                    <th>Lost sessions</th>
+                    <th>Drop</th>
+                  </tr>
+                </thead>
+                <tbody id="funnelRows"></tbody>
+              </table>
+            </div>
+            <p class="divider note" id="eventNote"></p>
+            <p class="note">
+              Sessions may cross midnight or include multiple products. Missing
+              transaction IDs limit order counts. This store is separate from
+              the UK forecast.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <p>
+        Historical sales · Simulated costs, demand changes and orders
+        <a
+          class="brief"
+          href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Brief.pdf"
+          target="_blank"
+          rel="noopener"
+          >Decision brief
+          <svg
+            class="arrow"
+            aria-hidden="true"
+            width="12"
+            height="12"
+            viewBox="0 0 14 14"
+          >
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              d="M2 12 12 2M3 2h9v9"
+            /></svg
+        ></a>
+      </p>
+      <p>
+        Retail data adapted from D. Chen,
+        <a href="https://doi.org/10.24432/C5CG6D">Online Retail II</a>, UCI
+        (2012),
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Separate funnel from the
+        <a
+          href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset"
+          >Google Analytics sample</a
+        >.
+      </p>
+    </footer>
+    <script>
+      "use strict";
+      const data = {"panel":[{"sku":"22197","name":"Popcorn holder","q":11260,"stock":1454,"days":8,"price":102,"cost":61},{"sku":"85123A","name":"White hanging heart t-light holder","q":2314,"stock":440,"days":3,"price":291,"cost":175},{"sku":"79321","name":"Chilli lights","q":1390,"stock":1057,"days":4,"price":552,"cost":331},{"sku":"85099B","name":"Jumbo bag red retrospot","q":3340,"stock":2412,"days":7,"price":197,"cost":118},{"sku":"84879","name":"Assorted colour bird ornament","q":3730,"stock":2703,"days":10,"price":163,"cost":98},{"sku":"22411","name":"Jumbo shopper vintage red paisley","q":1040,"stock":427,"days":11,"price":222,"cost":133},{"sku":"20725","name":"Lunch bag red retrospot","q":1154,"stock":721,"days":10,"price":206,"cost":124},{"sku":"21754","name":"Home building block word","q":200,"stock":73,"days":8,"price":620,"cost":372},{"sku":"21931","name":"Jumbo storage bag suki","q":976,"stock":687,"days":8,"price":224,"cost":134},{"sku":"21621","name":"Vintage union jack bunting","q":90,"stock":20,"days":9,"price":871,"cost":523},{"sku":"21137","name":"Black record cover frame","q":884,"stock":717,"days":8,"price":354,"cost":212},{"sku":"21733","name":"Red hanging heart t-light holder","q":612,"stock":436,"days":9,"price":295,"cost":177},{"sku":"20685","name":"Doormat red retrospot","q":202,"stock":146,"days":9,"price":795,"cost":477},{"sku":"85099F","name":"Jumbo bag strawberry","q":778,"stock":594,"days":11,"price":189,"cost":113},{"sku":"21929","name":"Jumbo bag pink vintage paisley","q":306,"stock":163,"days":11,"price":208,"cost":125},{"sku":"15056N","name":"Edwardian parasol natural","q":118,"stock":91,"days":5,"price":605,"cost":363},{"sku":"21232","name":"Strawberry ceramic trinket pot","q":732,"stock":626,"days":3,"price":138,"cost":83},{"sku":"85099C","name":"Jumbo  bag baroque black white","q":1126,"stock":1085,"days":9,"price":205,"cost":123},{"sku":"21843","name":"Red retrospot cake stand","q":122,"stock":135,"days":6,"price":861,"cost":517},{"sku":"22386","name":"Jumbo bag pink polkadot","q":1626,"stock":1852,"days":9,"price":197,"cost":118},{"sku":"47566","name":"Party bunting","q":422,"stock":513,"days":5,"price":568,"cost":341},{"sku":"48138","name":"Doormat union flag","q":136,"stock":146,"days":6,"price":648,"cost":389},{"sku":"48185","name":"Doormat fairy cake","q":64,"stock":166,"days":8,"price":596,"cost":358},{"sku":"48194","name":"Doormat hearts","q":100,"stock":200,"days":4,"price":631,"cost":379}],"tests":[["15056N","2011-06-20",436,210,299],["20685","2011-06-20",531,130,494],["20725","2011-06-20",895,1108,1262],["21137","2011-06-20",553,234,869],["21232","2011-06-20",407,614,651],["21621","2011-06-20",105,242,231],["21733","2011-06-20",245,270,435],["21754","2011-06-20",116,182,235],["21843","2011-06-20",46,66,71],["21929","2011-06-20",388,698,749],["21931","2011-06-20",1178,694,799],["22197","2011-06-20",1453,1578,4052],["22386","2011-06-20",1666,1286,1292],["22411","2011-06-20",691,662,981],["47566","2011-06-20",2061,2278,2439],["48138","2011-06-20",117,208,464],["48185","2011-06-20",41,78,369],["48194","2011-06-20",578,122,415],["79321","2011-06-20",217,334,322],["84879","2011-06-20",1344,1418,1753],["85099B","2011-06-20",3121,3204,2713],["85099C","2011-06-20",681,1026,1034],["85099F","2011-06-20",1398,1254,1067],["85123A","2011-06-20",1912,2782,2754],["15056N","2011-07-18",483,340,381],["20685","2011-07-18",174,152,560],["20725","2011-07-18",1918,838,1121],["21137","2011-07-18",395,462,874],["21232","2011-07-18",496,454,444],["21621","2011-07-18",212,162,154],["21733","2011-07-18",590,108,318],["21754","2011-07-18",125,128,135],["21843","2011-07-18",55,48,48],["21929","2011-07-18",1207,554,614],["21931","2011-07-18",1167,948,933],["22197","2011-07-18",4838,1604,3633],["22386","2011-07-18",1413,1630,1637],["22411","2011-07-18",1019,692,701],["47566","2011-07-18",2012,2092,2182],["48138","2011-07-18",124,152,372],["48185","2011-07-18",46,52,294],["48194","2011-07-18",129,122,589],["79321","2011-07-18",1002,240,260],["84879","2011-07-18",6018,1240,1308],["85099B","2011-07-18",3401,3128,2954],["85099C","2011-07-18",890,762,837],["85099F","2011-07-18",1401,1632,1431],["85123A","2011-07-18",2277,1486,2152],["15056N","2011-08-15",408,340,460],["20685","2011-08-15",125,166,353],["20725","2011-08-15",1150,1276,1407],["21137","2011-08-15",570,432,474],["21232","2011-08-15",538,472,452],["21621","2011-08-15",132,90,159],["21733","2011-08-15",180,186,418],["21754","2011-08-15",181,122,121],["21843","2011-08-15",41,42,51],["21929","2011-08-15",656,554,798],["21931","2011-08-15",1329,1108,1173],["22197","2011-08-15",2518,2006,3146],["22386","2011-08-15",1830,1446,1540],["22411","2011-08-15",1044,820,855],["47566","2011-08-15",1133,1794,2037],["48138","2011-08-15",119,128,121],["48185","2011-08-15",58,28,44],["48194","2011-08-15",114,128,354],["79321","2011-08-15",453,400,610],["84879","2011-08-15",1950,1688,3681],["85099B","2011-08-15",3647,3006,3261],["85099C","2011-08-15",948,782,786],["85099F","2011-08-15",1657,1488,1400],["85123A","2011-08-15",1829,1648,2095],["15056N","2011-09-12",210,400,446],["20685","2011-09-12",156,134,150],["20725","2011-09-12",1017,1436,1534],["21137","2011-09-12",747,440,483],["21232","2011-09-12",621,440,517],["21621","2011-09-12",117,90,172],["21733","2011-09-12",637,204,385],["21754","2011-09-12",139,152,153],["21843","2011-09-12",76,42,48],["21929","2011-09-12",1030,862,932],["21931","2011-09-12",1313,1198,1248],["22197","2011-09-12",3570,2786,3678],["22386","2011-09-12",3281,1456,1622],["22411","2011-09-12",1439,1098,1032],["47566","2011-09-12",828,1434,1573],["48138","2011-09-12",773,118,122],["48185","2011-09-12",631,24,52],["48194","2011-09-12",651,104,122],["79321","2011-09-12",499,478,728],["84879","2011-09-12",2749,2134,3984],["85099B","2011-09-12",5655,3376,3524],["85099C","2011-09-12",1223,924,919],["85099F","2011-09-12",2189,1276,1529],["85123A","2011-09-12",1882,1660,2053],["15056N","2011-10-10",168,288,309],["20685","2011-10-10",203,134,141],["20725","2011-10-10",986,1118,1084],["21137","2011-10-10",729,756,659],["21232","2011-10-10",847,468,580],["21621","2011-10-10",84,104,125],["21733","2011-10-10",961,218,409],["21754","2011-10-10",158,170,160],["21843","2011-10-10",74,42,59],["21929","2011-10-10",291,702,843],["21931","2011-10-10",970,1266,1321],["22197","2011-10-10",5166,2692,3044],["22386","2011-10-10",1467,2416,2556],["22411","2011-10-10",558,1210,1242],["47566","2011-10-10",485,842,981],["48138","2011-10-10",107,118,446],["48185","2011-10-10",36,90,345],["48194","2011-10-10",124,94,383],["79321","2011-10-10",856,362,476],["84879","2011-10-10",2809,2420,2350],["85099B","2011-10-10",2985,3730,4651],["85099C","2011-10-10",891,1080,1086],["85099F","2011-10-10",807,1260,1923],["85123A","2011-10-10",2811,1630,1856],["15056N","2011-11-07",164,120,189],["20685","2011-11-07",253,150,180],["20725","2011-11-07",1552,924,1002],["21137","2011-11-07",1855,756,738],["21232","2011-11-07",1412,680,734],["21621","2011-11-07",112,84,101],["21733","2011-11-07",845,522,799],["21754","2011-11-07",198,156,149],["21843","2011-11-07",382,72,75],["21929","2011-11-07",649,324,661],["21931","2011-11-07",1119,1076,1142],["22197","2011-11-07",12967,3094,4368],["22386","2011-11-07",1657,1842,2374],["22411","2011-11-07",1603,826,999],["47566","2011-11-07",796,594,657],["48138","2011-11-07",196,124,440],["48185","2011-11-07",116,62,334],["48194","2011-11-07",160,112,388],["79321","2011-11-07",2136,624,678],["84879","2011-11-07",4752,2960,2779],["85099B","2011-11-07",5458,3340,4320],["85099C","2011-11-07",1560,972,1057],["85099F","2011-11-07",975,1016,1498],["85123A","2011-11-07",2909,2014,2347]],"metrics":{"selected":"recent_median","period_start":"2011-12-05","period_end":"2012-01-01","budget":15173,"full_order_cost":20231.24,"spend":15172.83,"units_ordered":15562,"forecast_units":32722,"gap_units":839,"exposed_skus":8,"lead_warnings":2,"risk_gbp":952.07,"base_revenue":68671.86,"promo_revenue":74201.06,"base_gp":27490.58,"promo_gp":24788.04,"change_gp":-2702.54,"holiday_factor":0.3618814445124535,"holiday_spend":2804.39,"holiday_order_qty":3534,"scores":[{"split":"validation","method":"recent_8w","actual":105615,"predicted":102484,"absolute_error":38823,"wape":0.3675898309899162,"mae":404.40625,"bias":0.029645410216351843},{"split":"validation","method":"seasonal_52w","actual":105615,"predicted":118149,"absolute_error":53618,"wape":0.5076740993230129,"mae":558.5208333333334,"bias":-0.11867632438574066},{"split":"validation","method":"recent_median","actual":105615,"predicted":82120,"absolute_error":34805,"wape":0.3295459925200019,"mae":362.5520833333333,"bias":0.22245893102305545},{"split":"validation","method":"pooled_forest","actual":105615,"predicted":120780,"absolute_error":42233,"wape":0.39987691142356674,"mae":439.9270833333333,"bias":-0.1435875585854282},{"split":"validation","method":"seasonal_blend","actual":105615,"predicted":110314,"absolute_error":40171,"wape":0.38035316953084314,"mae":418.4479166666667,"bias":-0.04449178620461109},{"split":"test","method":"recent_8w","actual":68399,"predicted":55038,"absolute_error":32017,"wape":0.4680916387666486,"mae":667.0208333333334,"bias":0.19533911314492902},{"split":"test","method":"seasonal_52w","actual":68399,"predicted":84956,"absolute_error":28985,"wape":0.4237635053144052,"mae":603.8541666666666,"bias":-0.24206494246991916},{"split":"test","method":"recent_median","actual":68399,"predicted":45654,"absolute_error":32053,"wape":0.4686179622509101,"mae":667.7708333333334,"bias":0.3325341013757511},{"split":"test","method":"pooled_forest","actual":68399,"predicted":75023,"absolute_error":32698,"wape":0.47804792467726137,"mae":681.2083333333334,"bias":-0.09684352110410971},{"split":"test","method":"seasonal_blend","actual":68399,"predicted":69995,"absolute_error":24046,"wape":0.35155484729308906,"mae":500.9583333333333,"bias":-0.023333674468924984}]},"counts":{"source_events":26489,"valid_events":26489,"observed_visitor_ids":2546,"purchase_events":19,"purchase_events_missing_id":19,"identifiable_order_ids":0,"repeated_purchase_ids_beyond_first":0,"sessions":2849,"purchase_sessions_any_path":18,"product_view":571,"add_to_cart":95,"begin_checkout":43,"purchase":16}};
+      // Money stays in whole pence until display. Volumes round separately by item.
+const $ = (id) => document.getElementById(id);
+const number = (n) => n.toLocaleString("en-GB");
+const money = (n) =>
+  (n < 0 ? "−" : "") +
+  "£" +
+  (Math.abs(n) / 100).toLocaleString("en-GB", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+const signed = (n) => (n > 0 ? "+" : "") + money(n);
+const percent = (n) =>
+  Number.isFinite(n) ? (n * 100).toFixed(2) + "%" : "N/A";
+const sum = (rows, key) => rows.reduce((v, r) => v + r[key], 0);
+const write = (id, txt) => {
+  $(id).textContent = txt;
+};
+const fill = (id, html) => {
+  $(id).innerHTML = html;
+};
+const escapeHtml = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+const metric = (label, v, hint, style = "") =>
+  `<div class="metric"><span>${label}</span><b class="${style}">${v}</b><small>${hint}</small></div>`;
+const bar = (title, label, ratio, style = "") =>
+  `<div class="row"><div class="spread"><span>${title}</span><strong>${label}</strong></div><div class="track"><div class="bar ${style}" style="width:${Math.max(0, Math.min(1, ratio)) * 100}%"></div></div></div>`;
+function callout(id, title, copy, warn = false) {
+  $(id).classList.toggle("warn", warn);
+  fill(id, `<h3>${title}</h3><p>${copy}</p>`);
+}
+function changeView(id) {
+  for (const section of document.querySelectorAll("main>section"))
+    section.hidden = section.id !== id;
+  for (const button of document.querySelectorAll("nav button"))
+    button.setAttribute("aria-pressed", button.dataset.view === id);
+  write(
+    "subtitle",
+    id === "funnel"
+      ? "Google Merchandise Store · 31 Jan 2021 · Separate sample"
+      : "UK retail · 24 products · 5 Dec 2011 – 1 Jan 2012",
+  );
+}
+function deal(r, discount, growth) {
+  return {
+    ...r,
+    price: Math.floor((r.price * (100 - discount) + 50) / 100),
+    q: Math.floor((r.q * (100 + growth) + 50) / 100),
+  };
+}
+function totals(rows) {
+  const revenue = rows.reduce((v, r) => v + r.q * r.price, 0);
+  const cost = rows.reduce((v, r) => v + r.q * r.cost, 0);
+  return { q: sum(rows, "q"), revenue, cost, gp: revenue - cost };
+}
+function promotion() {
+  const rows = data.panel.filter(
+    (r) => !$("item").value || r.sku === $("item").value,
+  );
+  const d = +$("discount").value,
+    u = +$("uplift").value;
+  write("disc", d + "%");
+  write("up", "+" + u + "%");
+  const base = totals(rows);
+  const project = (growth) => totals(rows.map((r) => deal(r, d, growth)));
+  const alt = project(u);
+  const diff = alt.gp - base.gp;
+  const r = rows[0];
+  write(
+    "detail",
+    rows.length === 1
+      ? `Price ${money(r.price)} → ${money(deal(r, d, u).price)}. Modelled unit cost ${money(r.cost)}. Base sales ${number(r.q)} units.`
+      : "Prices reflect 13 weeks of sales. Estimated unit cost is 60% of regular price.",
+  );
+  fill(
+    "priceMetrics",
+    metric(
+      "Gross profit change",
+      signed(diff),
+      "vs regular prices",
+      diff < 0 ? "bad" : "good",
+    ) +
+      metric(
+        "Revenue",
+        money(alt.revenue),
+        signed(alt.revenue - base.revenue) + " vs regular prices",
+      ) +
+      metric(
+        "Units sold",
+        number(alt.q),
+        number(alt.q - base.q) + " extra units",
+      ),
+  );
+  write(
+    "verdict",
+    diff < 0
+      ? "Keep regular prices"
+      : diff === 0
+        ? "Gross profit is unchanged"
+        : "Check supply before discounting",
+  );
+  const direction = (delta) =>
+    delta > 0
+      ? "rises by " + money(delta)
+      : delta < 0
+        ? "falls by " + money(-delta)
+        : "is unchanged";
+  write(
+    "tradeoff",
+    `At ${d}% off and ${u}% volume growth, revenue ${direction(alt.revenue - base.revenue)}.`,
+  );
+  const peak = Math.max(1, base.gp, alt.gp);
+  fill(
+    "profitBars",
+    bar("Regular price", money(base.gp), base.gp / peak, "reg") +
+      bar("Promotion", money(alt.gp), alt.gp / peak, diff < 0 ? "alt" : ""),
+  );
+  // Look for the smallest whole percentage point matching or beating base profit.
+  let threshold = 0;
+  while (threshold <= 80 && project(threshold).gp < base.gp) threshold++;
+  const meets = threshold <= 80;
+  const title = meets
+    ? threshold
+      ? "+" + threshold + "% volume to protect profit"
+      : "No extra sales needed to match profit"
+    : "Even 80% more volume falls short";
+  const sentence = meets
+    ? `${number(project(threshold).q)} units yield ${money(project(threshold).gp)} in gross profit. Growth is tested in whole percentages.`
+    : "Reduce the discount to reach break-even within the tested range.";
+  callout("threshold", title, sentence);
+  $("match").hidden = !meets;
+  $("match").dataset.lift = String(threshold);
+  $("match").textContent =
+    u === threshold
+      ? u === 20
+        ? "Test 0% lift"
+        : "Return to 20% lift"
+      : "Test " + threshold + "% lift →";
+  $("match").parentElement.classList.toggle("warn", diff < 0);
+  const row = (name, t) =>
+    `<tr><td>${name}</td><td>${number(t.q)}</td><td>${money(t.revenue)}</td><td>${money(t.cost)}</td><td><strong>${money(t.gp)}</strong></td><td>${percent(t.gp / t.revenue)}</td></tr>`;
+  fill("comparison", row("Regular price", base) + row("Promotion", alt));
+}
+let exportRows = [];
+function plan(mode, budget, buffer, discount, growth) {
+  const rows = data.panel
+    .map((item) => {
+      const r = mode === "promo" ? deal(item, discount, growth) : { ...item };
+      if (mode === "holiday")
+        r.q = Math.round(item.q * data.metrics.holiday_factor);
+      r.buffer = Math.ceil((r.q * buffer) / 100);
+      r.deficit = Math.max(0, r.q - r.stock);
+      r.need = Math.max(0, r.q + r.buffer - r.stock);
+      r.priority = r.deficit * (r.price - r.cost);
+      r.early = r.stock * 28 < r.q * r.days;
+      r.order = 0;
+      return r;
+    })
+    .sort(
+      (a, b) => b.priority - a.priority || a.sku.localeCompare(b.sku, "en-GB"),
+    );
+  let left = budget;
+  for (const pass of ["deficit", "need"]) {
+    for (const r of rows) {
+      const extra = Math.min(r[pass] - r.order, Math.floor(left / r.cost));
+      r.order += extra;
+      left -= extra * r.cost;
+    }
+  }
+  for (const r of rows) {
+    r.gap = Math.max(0, r.deficit - r.order);
+    r.risk = r.gap * (r.price - r.cost);
+    r.spend = r.order * r.cost;
+  }
+  return rows;
+}
+function order() {
+  const d = +$("discount").value,
+    u = +$("uplift").value;
+  const mode = $("mode").value,
+    cash = +$("cash").value,
+    safety = +$("safety").value;
+  write("cashLabel", "£" + number(cash));
+  write("bufferLabel", safety + "%");
+  const notes = {
+    base: "The base case uses the eight-week median. Confirm holiday trading dates before ordering.",
+    promo: `${d}% off and ${u}% more units across all products. Adjust both in Pricing.`,
+    holiday:
+      "One prior holiday period suggests 36.19% of regular demand. Treat this as a sensitivity check.",
+  };
+  write("buyNote", notes[mode]);
+  const rows = plan(mode, cash * 100, safety, d, u);
+  const spend = sum(rows, "spend"),
+    gap = sum(rows, "gap"),
+    risk = sum(rows, "risk");
+  const q = sum(rows, "q"),
+    needed = rows.reduce((v, r) => v + r.need * r.cost, 0);
+  const early = rows.filter((r) => r.early);
+  fill(
+    "orderMetrics",
+    metric(
+      "Proposed spend",
+      money(spend),
+      money(100 * cash - spend) + " remaining",
+    ) +
+      metric(
+        "Units to order",
+        number(sum(rows, "order")),
+        number(gap) + " units short of sales plan",
+      ) +
+      metric(
+        "Profit at risk",
+        money(risk),
+        rows.filter((r) => r.gap > 0).length + " products short",
+        gap ? "bad" : "good",
+      ),
+  );
+  write(
+    "buyTitle",
+    gap
+      ? "The budget leaves a sales gap"
+      : needed > spend
+        ? "Sales covered, buffer incomplete"
+        : "Sales and buffer covered",
+  );
+  fill(
+    "stockBars",
+    bar("Full order including buffer", money(needed), needed ? 1 : 0, "reg") +
+      bar("Funded order", money(spend), needed ? spend / needed : 0) +
+      `<p class="note">${number(q - gap)} of ${number(q)} projected units are covered if all new stock arrives in time. Profit at risk is the gross margin on the remaining gap.</p>`,
+  );
+  // Compare sales that stock can cover, with the same cash limit on both plans.
+  const funded = (list) =>
+    list.reduce((v, r) => v + (r.q - r.gap) * (r.price - r.cost), 0);
+  const availableGP = funded(rows);
+  const delta = availableGP - funded(plan("base", cash * 100, safety, 0, 0));
+  write(
+    "funded",
+    "At these stock levels, projected gross profit is " +
+      money(availableGP) +
+      (mode === "promo"
+        ? " (" +
+          signed(delta) +
+          " against regular pricing with the same budget)."
+        : "."),
+  );
+  callout(
+    "lead",
+    early.length
+      ? `${early.length} ${early.length === 1 ? "product could run" : "products could run"} out before delivery`
+      : "No early shortage flags",
+    (early.length
+      ? "Review " + early.map((r) => r.sku).join(", ") + ". "
+      : "") +
+      "Confirm stock and supplier dates. The gap excludes timing losses.",
+    early.length > 0,
+  );
+  fill(
+    "orders",
+    rows
+      .map(
+        (r, i) =>
+          `<tr><td>${i + 1}</td><td><strong>${escapeHtml(r.name)}</strong><br><small>${r.sku}</small>${r.early ? '<span class="flag">Early risk</span>' : ""}</td><td>${number(r.q)}</td><td>${number(r.stock)}</td><td>${r.days}</td><td>${number(r.buffer)}</td><td><strong>${number(r.order)}</strong></td><td>${money(r.spend)}</td><td class="${r.gap ? "bad" : ""}">${number(r.gap)}</td><td>${money(r.risk)}</td></tr>`,
+      )
+      .join(""),
+  );
+  exportRows = [
+    [
+      "scenario",
+      "budget_gbp",
+      "buffer_pct",
+      "discount_pct",
+      "uplift_pct",
+      "rank",
+      "sku",
+      "unit_price_gbp",
+      "unit_cost_gbp",
+      "projected_units",
+      "stock",
+      "lead_days",
+      "buffer_units",
+      "order_units",
+      "spend_gbp",
+      "gap",
+      "profit_at_risk_gbp",
+      "early_risk",
+    ],
+  ];
+  rows.forEach((r, i) =>
+    exportRows.push([
+      mode,
+      cash,
+      safety,
+      mode === "promo" ? d : 0,
+      mode === "promo" ? u : 0,
+      i + 1,
+      r.sku,
+      (r.price / 100).toFixed(2),
+      (r.cost / 100).toFixed(2),
+      r.q,
+      r.stock,
+      r.days,
+      r.buffer,
+      r.order,
+      (r.spend / 100).toFixed(2),
+      r.gap,
+      (r.risk / 100).toFixed(2),
+      r.early,
+    ]),
+  );
+}
+function forecast() {
+  const rows = data.tests.filter(
+    (r) => !$("testItem").value || r[0] === $("testItem").value,
+  );
+  const dates = [...new Set(rows.map((r) => r[1]))].sort();
+  const validation = rows.filter((r) => r[1] < dates[4]),
+    test = rows.filter((r) => r[1] >= dates[4]);
+  const wape = (period, i) =>
+    period.reduce((s, r) => s + Math.abs(r[2] - r[i]), 0) / sum(period, 2);
+  const change = sum(test, 2) - sum(test, 3);
+  fill(
+    "checkMetrics",
+    metric("Final test WAPE", percent(wape(test, 3)), "Two reserved periods") +
+      metric("Baseline WAPE", percent(wape(test, 4)), "Eight-week mean") +
+      metric(
+        "Validation WAPE",
+        percent(wape(validation, 3)),
+        "First four periods",
+      ),
+  );
+  const totals = dates.map((dt) => {
+    const a = rows.filter((r) => r[1] === dt);
+    return [sum(a, 2), sum(a, 3)];
+  });
+  const peak = Math.max(1, ...totals.flat());
+  fill(
+    "periods",
+    dates
+      .map((dt, i) => {
+        const [a, f] = totals[i];
+        const label = new Date(dt + "T00:00:00Z").toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          timeZone: "UTC",
+        });
+        return `<div class="group ${i > 3 ? "test" : ""}" aria-label="${label}, actual ${a}, forecast ${f}"><b>${number(a)}</b><div class="pair"><i style="height:${(100 * a) / peak}%"></i><i style="height:${(100 * f) / peak}%"></i></div><b>${number(f)}</b>${label}</div>`;
+      })
+      .join(""),
+  );
+  callout(
+    "testNote",
+    change
+      ? `The forecast was ${number(Math.abs(change))} units too ${change > 0 ? "low" : "high"} on the final test`
+      : "Test volumes balance in total",
+    "The last two periods recorded " +
+      number(sum(test, 2)) +
+      " sales against " +
+      number(sum(test, 3)) +
+      " predicted. Review the calendar before assuming this pattern will continue.",
+    wape(test, 3) > wape(test, 4),
+  );
+  const labels = {
+    recent_median: "Eight-week median",
+    recent_8w: "Eight-week mean",
+    seasonal_52w: "Same weeks last year",
+    pooled_forest: "Random forest",
+    seasonal_blend: "Mean and seasonal blend",
+  };
+  const all = data.metrics.scores;
+  fill(
+    "methods",
+    all
+      .filter((s) => s.split === "validation")
+      .sort((a, b) => a.wape - b.wape)
+      .map((s) => {
+        const t = all.find((r) => r.method === s.method && r.split === "test");
+        const best = s.method === data.metrics.selected;
+        return `<tr class="${best ? "recommended" : ""}"><td>${labels[s.method]} ${best ? '<span class="pill">Selected</span>' : ""}</td><td>${percent(s.wape)}</td><td>${percent(t.wape)}</td><td>${number(t.absolute_error)}</td></tr>`;
+      })
+      .join(""),
+  );
+}
+function funnel() {
+  const c = data.counts;
+  const steps = [
+    ["View product", c.product_view],
+    ["Add to cart", c.add_to_cart],
+    ["Begin checkout", c.begin_checkout],
+    ["Purchase", c.purchase],
+  ];
+  fill(
+    "funnelBars",
+    steps
+      .map(([name, count]) => bar(name, number(count), count / c.product_view))
+      .join(""),
+  );
+  fill(
+    "funnelRows",
+    steps
+      .slice(1)
+      .map(
+        ([name, count], i) =>
+          `<tr><td>${steps[i][0]} → ${name}</td><td>${steps[i][1] - count}</td><td>${percent(1 - count / steps[i][1])}</td></tr>`,
+      )
+      .join(""),
+  );
+  callout(
+    "funnelNote",
+    percent(1 - c.add_to_cart / c.product_view) +
+      " drop from product view to cart",
+    `${c.product_view - c.add_to_cart} of ${c.product_view} viewing sessions had no later cart event that day. ${percent(c.purchase / c.product_view)} completed the full sequence.`,
+    true,
+  );
+  write(
+    "eventNote",
+    `${number(c.source_events)} events across ${number(c.sessions)} observed sessions. Of ${c.purchase_sessions_any_path} sessions with a purchase event, ${c.purchase} completed every step in strictly increasing time order.`,
+  );
+}
+function reset() {
+  for (const id of ["item", "testItem", "mode"]) $(id).selectedIndex = 0;
+  for (const input of document.querySelectorAll("input"))
+    input.value = input.defaultValue;
+  promotion();
+  order();
+  forecast();
+  funnel();
+}
+for (const id of ["item", "testItem"]) {
+  $(id).add(new Option("All 24 products", ""));
+  for (const r of data.panel)
+    $(id).add(new Option(r.sku + " · " + r.name, r.sku));
+}
+for (const b of document.querySelectorAll("nav button"))
+  b.addEventListener("click", () => changeView(b.dataset.view));
+for (const id of ["item", "discount", "uplift"])
+  $(id).addEventListener("input", () => {
+    promotion();
+    order();
+  });
+for (const id of ["mode", "cash", "safety"])
+  $(id).addEventListener("input", order);
+$("testItem").addEventListener("input", forecast);
+$("reset").addEventListener("click", reset);
+$("match").addEventListener("click", () => {
+  const next = $("match").dataset.lift;
+  $("uplift").value =
+    $("uplift").value === next ? (next === "20" ? "0" : "20") : next;
+  promotion();
+  order();
+});
+$("tryOrder").addEventListener("click", () => {
+  $("mode").value = "promo";
+  order();
+  changeView("order");
+  $("mode").focus();
+  window.scrollTo(0, 0);
+});
+$("download").addEventListener("click", () => {
+  const csv = exportRows.map((row) => row.join(",")).join("\r\n") + "\r\n";
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(
+    new Blob([csv], { type: "text/csv;charset=utf-8" }),
+  );
+  link.href = url;
+  link.download = "proposed-order-" + $("mode").value + ".csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+});
+reset();
+;
+    </script>
+  </body>
+</html>
