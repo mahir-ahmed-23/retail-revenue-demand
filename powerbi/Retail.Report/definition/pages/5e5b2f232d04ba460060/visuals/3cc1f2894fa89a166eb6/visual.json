@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Before ordering  ·  check cover until first delivery'"
+                  "Value": "'Stock cover until delivery'"
                 }
               }
             }
@@ -69,7 +69,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Before ordering  ·  check cover until first delivery'"
+                  "Value": "'Stock cover until delivery'"
                 }
               }
             },

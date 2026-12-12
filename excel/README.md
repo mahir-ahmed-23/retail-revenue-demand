@@ -2,11 +2,11 @@
 
 [Open the workbook](Retail_Planner.xlsx) · [View the Power BI report](../powerbi/Report-preview.pdf) · [Inspect individual orders](../data/processed/plan.csv)
 
-**Check delivery dates before placing the order.** At regular prices, £15,172.83 buys 15,562 units. That leaves a forecast gap of 839 units across eight products, worth £952.07 in gross profit. Two products, 22197 and 21621, could run out before the supplier arrives.
+The base order leaves 839 units uncovered across eight products, risking £952.07 in gross profit. Confirm delivery dates for 22197 and 21621 to avoid earlier shortages.
 
 ## Change the assumptions
 
-Open a copy in Excel with XLOOKUP support. The editable cells on **Decision** use blue text on gold. Enter rates as percentages.
+Use Excel with XLOOKUP. Edit the blue-on-gold cells on **Decision** and enter rates as percentages.
 
 | Cell | Input | Default |
 |---|---|---:|
@@ -17,7 +17,7 @@ Open a copy in Excel with XLOOKUP support. The editable cells on **Decision** us
 | F7 | Extra units sold | 20% |
 | G7 | Product to inspect | 22197 |
 
-Changing the product updates its sales and stock details. Portfolio totals stay fixed. The promotion comparison uses base demand with unlimited stock, independent of the order scenario. Setting E7 and F7 to zero restores regular revenue and profit.
+G7 changes product details only. The promotion uses base demand with unlimited stock. Set E7 and F7 to zero to restore regular pricing and volume.
 
 ## Compare the four orders
 
@@ -37,13 +37,13 @@ Low and High apply each product’s most extreme past forecast errors. Holiday a
 - **Products** and **Weeks** are PivotTables from the 2,496 rows in **History**. After **Data → Refresh All**, each unfiltered pivot should show 692,815 units sold, 11,867 reversed, £1,761,326.50 in gross sales and £32,825.36 in cancellations.
 - **Checks** compares the default orders with the [base plan](../data/processed/plan.csv). The budget check stays active when assumptions change.
 
-From the repository root, verify the saved workbook or create a separate scenario copy. Open the new copy in Excel to recalculate its formulas.
+Verify the workbook or create a holiday scenario. Recalculate the copy in Excel.
 
 ```sh
 python excel/planner.py
 python excel/planner.py --case Holiday --out holiday.xlsx
 ```
 
-Recalculation and PivotTable refresh tests used LibreOffice Calc. Native Excel for Mac behaviour remains unverified.
+Recalculation and PivotTable refresh tests used LibreOffice Calc. Excel for Mac remains untested.
 
 [Sources and attribution](../docs/sources.md)

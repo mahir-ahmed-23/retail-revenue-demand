@@ -1,29 +1,34 @@
 # Pricing and inventory decisions
 
-**Keep regular prices. Confirm holiday trading dates before ordering.** This case covers 24 UK products from 5 December 2011 to 1 January 2012. It uses historical sales with simulated costs, stock, lead times, budget and promotional demand.
+**Keep regular prices. Confirm holiday trading dates before ordering.**
 
-## Would a 10% discount pay off?
+The plan covers 24 UK products from 5 December 2011 to 1 January 2012. It uses historical sales and simulated costs, stock, lead times, budget and demand changes.
 
-| Four-week scenario | Units sold | Revenue | Gross profit |
-|---|---:|---:|---:|
-| Regular prices | 32,722 | £68,671.86 | £27,490.58 |
-| 10% off, 20% more units | 39,265 | £74,201.06 | £24,788.04 |
+## Pricing
 
-Even with enough stock, the offer costs **£2,702.54 in gross profit**. At 33% more units it still falls £12.13 short. At 34% it earns just £193.35 more, before campaign costs. The category lead would need evidence of that demand and a cost estimate to reconsider.
+At 10% off, selling 20% more units reduces gross profit by **£2,702.54**. Before campaign costs and stock limits, the decision changes between 33% and 34% growth.
 
-## What can the buyer order?
+| Extra units sold | Change in gross profit |
+|---|---:|
+| 20% | −£2,702.54 |
+| 33% | −£12.13 |
+| 34% | +£193.35 |
 
-| At regular prices | Forecast units | Order units | Spend | Units short |
+Reconsider the offer only if expected growth covers both the lost margin and campaign costs.
+
+## Inventory
+
+| Regular-price scenario | Forecast units | Order units | Spend | Units short |
 |---|---:|---:|---:|---:|
 | [Recent trading continues](../data/processed/plan.csv) | 32,722 | 15,562 | £15,172.83 | 839 |
 | [Prior holiday pattern repeats](../data/processed/holiday_sensitivity.csv) | 11,841 | 3,534 | £2,804.39 | 0 |
 
-The two orders differ by **£12,368.44**. Both previous year-ends include a week without recorded sales. A closure would change how much to buy. A reporting gap would change how to estimate demand. The demand planner should check both before the buyer commits the £15,173 budget.
+**£12,368.44 separates the orders.** Both previous year-ends include a week without recorded sales. Before committing the £15,173 budget, the demand planner should distinguish store closures from reporting gaps.
 
-The base order leaves £952.07 of gross profit at risk across eight products. Two others, Popcorn Holder (22197) and Vintage Union Jack Bunting (21621), could run out before delivery even though their orders cover the four-week forecast. The buyer should confirm arrival dates for both.
+The base order leaves eight products short, putting £952.07 of gross profit at risk. The buyer should also confirm delivery dates for popcorn holders (22197) and bunting (21621). Both could sell out before delivery despite adequate four-week supply.
 
-## Proposed decision process
+## Decision process
 
-![Sales reconciliation, gross profit and stock checks with a decision owner and an action for each failed check.](process.svg)
+![Decision owners, checks and actions for sales reconciliation, pricing and stock](process.svg)
 
 [Acceptance criteria](acceptance.md) · [Power BI report](../powerbi/Report-preview.pdf) · [Excel planner](../excel/Retail_Planner.xlsx) · [Methods](../docs/methods.md)

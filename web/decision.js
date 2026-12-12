@@ -127,8 +127,8 @@ function promotion() {
       : "No extra sales needed to match profit"
     : "Even 80% more volume falls short";
   const sentence = meets
-    ? `${number(project(threshold).q)} units yield ${money(project(threshold).gp)} in gross profit. Growth is tested in whole percentages.`
-    : "Reduce the discount to reach break-even within the tested range.";
+    ? `${number(project(threshold).q)} units yield ${money(project(threshold).gp)} in gross profit. Volume steps are 1%.`
+    : "Try a smaller discount.";
   callout("threshold", title, sentence);
   $("match").hidden = !meets;
   $("match").dataset.lift = String(threshold);
@@ -220,7 +220,7 @@ function order() {
   write(
     "buyTitle",
     gap
-      ? "The budget leaves a sales gap"
+      ? "The budget falls short"
       : needed > spend
         ? "Sales covered, buffer incomplete"
         : "Sales and buffer covered",
@@ -229,7 +229,7 @@ function order() {
     "stockBars",
     bar("Full order including buffer", money(needed), needed ? 1 : 0, "reg") +
       bar("Funded order", money(spend), needed ? spend / needed : 0) +
-      `<p class="note">${number(q - gap)} of ${number(q)} projected units are covered if all new stock arrives in time. Profit at risk is the gross margin on the remaining gap.</p>`,
+      `<p class="note">${number(q - gap)} of ${number(q)} units are covered if deliveries arrive on time. Profit at risk is the gross profit on unmet demand.</p>`,
   );
   // Compare sales that stock can cover, with the same cash limit on both plans.
   const funded = (list) =>
@@ -238,12 +238,12 @@ function order() {
   const delta = availableGP - funded(plan("base", cash * 100, safety, 0, 0));
   write(
     "funded",
-    "At these stock levels, projected gross profit is " +
+    "Projected gross profit with available stock is " +
       money(availableGP) +
       (mode === "promo"
         ? " (" +
           signed(delta) +
-          " against regular pricing with the same budget)."
+          " vs regular prices on the same budget)."
         : "."),
   );
   callout(
@@ -254,7 +254,7 @@ function order() {
     (early.length
       ? "Review " + early.map((r) => r.sku).join(", ") + ". "
       : "") +
-      "Confirm stock and supplier dates. The gap excludes timing losses.",
+      "Check delivery dates. The gap excludes losses from late arrivals.",
     early.length > 0,
   );
   fill(
@@ -359,7 +359,7 @@ function forecast() {
       number(sum(test, 2)) +
       " sales against " +
       number(sum(test, 3)) +
-      " predicted. Review the calendar before assuming this pattern will continue.",
+      " forecast. Check the holiday calendar before ordering.",
     wape(test, 3) > wape(test, 4),
   );
   const labels = {
@@ -411,7 +411,7 @@ function funnel() {
     "funnelNote",
     percent(1 - c.add_to_cart / c.product_view) +
       " drop from product view to cart",
-    `${c.product_view - c.add_to_cart} of ${c.product_view} viewing sessions had no later cart event that day. ${percent(c.purchase / c.product_view)} completed the full sequence.`,
+    `${c.product_view - c.add_to_cart} of ${c.product_view} sessions had no later cart event that day. ${percent(c.purchase / c.product_view)} completed the full sequence.`,
     true,
   );
   write(

@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unit totals by forecast start  ·  actual, recent median and eight-week mean'"
+                  "Value": "'Units by forecast start'"
                 }
               }
             }
@@ -69,7 +69,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unit totals by forecast start  ·  actual, recent median and eight-week mean'"
+                  "Value": "'Units by forecast start'"
                 }
               }
             },

@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cancellations are a proxy for returns. Net sales subtract their recorded value from gross sales. These figures describe the selected range of products only.'"
+                  "Value": "'Net sales deduct cancellations from gross sales. Cancellations approximate returns.'"
                 }
               }
             }
@@ -65,7 +65,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cancellations are a proxy for returns. Net sales subtract their recorded value from gross sales. These figures describe the selected range of products only.",
+                    "value": "Net sales deduct cancellations from gross sales. Cancellations approximate returns.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

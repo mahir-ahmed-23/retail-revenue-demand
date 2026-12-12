@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'03    /    Would a discount earn more gross profit? Illustrative pricing     /     Four weeks from 5 Dec 2011     /     No inventory cap     /     Costs assumed'"
+                  "Value": "'03    /    Would a discount earn more gross profit? 5 Dec 2011 – 1 Jan 2012     /     Unlimited stock     /     Simulated costs and growth'"
                 }
               }
             }
@@ -78,7 +78,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Illustrative pricing     /     Four weeks from 5 Dec 2011     /     No inventory cap     /     Costs assumed",
+                    "value": "5 Dec 2011 – 1 Jan 2012     /     Unlimited stock     /     Simulated costs and growth",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

@@ -1,21 +1,19 @@
 # Power BI report
 
-[View the four pages](Report-preview.pdf) · [Explore all 24 products in Excel](../excel/Retail_Planner.xlsx) · [Inspect the DAX](Retail.dax)
+[Four-page PDF](Report-preview.pdf) · [Excel planner](../excel/Retail_Planner.xlsx) · [DAX measures](Retail.dax) · [Field map](Web-reference.md)
 
-**The proposed discount costs £2,702.54 in gross profit**, even if sales volume rises 20% and stock is unlimited. The inventory decision depends on how many days the retailer will trade over the holidays.
-
-| Page | What the report shows |
+| Page | Finding |
 |---|---|
-| Sales | Net sales of £1,728,501.14 across 104 weeks. Two weeks at year-end have no recorded sales. |
-| Forecast | The eight-week median produces 46.86% test error. The simple mean performs slightly better at 46.81%. |
-| Promotion | At 10% off, gross profit falls from £27,490.58 to £24,788.04. |
-| Inventory | The base order costs £15,172.83. A quieter holiday period would reduce it to £2,804.39. |
+| Sales | £1,728,501.14 net sales across 24 products and 104 weeks. Two year-end weeks have no recorded sales. |
+| Forecast | Test error was 46.86% for the eight-week median and 46.81% for the mean. |
+| Promotion | At 10% off and 20% more units, gross profit falls from £27,490.58 to £24,788.04 before stock limits. |
+| Inventory | Modelled orders cost £15,172.83 under recent trading conditions and £2,804.39 under last year’s holiday pattern. |
 
-The PDF shows the saved Power BI Service report. Each header gives the default figure across all products. The interactive charts, cards and tables respond to selections in Power BI. The PDF shows only the visible table rows and includes every selected row in the totals.
+The PDF captures the Power BI Service defaults. Tables show visible rows with totals for the full selection. In the interactive report, headers retain the default figures as charts, cards and tables respond to filters.
 
 ## Data model
 
-Power Query loads six tables. A single product selection filters all three related tables by stock code. The discount and volume selectors have no relationships. The promotion measures read their values directly.
+Use one-way filters from `Products[sku]` to each related table. Preserve stock codes as text, dates as dates and money as fixed decimals.
 
 ```mermaid
 flowchart TD
@@ -24,17 +22,25 @@ flowchart TD
     P -->|one to many| H["HolidayCase · 24 orders"]
 ```
 
-## Reproduce the measures in Power BI Service
+| Table | Input |
+|---|---|
+| Products | [plan.csv](../data/processed/plan.csv) |
+| WeeklySales | [weekly.csv](../data/processed/weekly.csv) |
+| Backtest | [backtest.csv](../data/processed/backtest.csv) |
+| HolidayCase | [holiday_sensitivity.csv](../data/processed/holiday_sensitivity.csv) |
+| DiscountChoice | `pct` from 0 to 30 in steps of 5 |
+| GrowthChoice | `pct` from 0 to 50 in steps of 5 |
 
-1. Load [plan.csv](../data/processed/plan.csv), [weekly.csv](../data/processed/weekly.csv), [backtest.csv](../data/processed/backtest.csv) and [holiday_sensitivity.csv](../data/processed/holiday_sensitivity.csv) as Products, WeeklySales, Backtest and HolidayCase. Keep stock codes as text, dates as dates and currency as fixed decimals. Add two disconnected tables with a whole-number column named `pct`. Use steps of 5 from 0 to 30 for DiscountChoice and 0 to 50 for GrowthChoice.
-2. Create the three single-direction relationships above using `Products[sku]`. Leave `DiscountChoice` and `GrowthChoice` disconnected.
-3. Where web editing is enabled, run [Retail.dax](Retail.dax) in DAX query view and save the 37 measures. The [reference](Web-reference.md) lists individual formulas and formats.
-4. Run [Acceptance.dax](Acceptance.dax) and compare the output with [14 observed Service values](web-check.csv). A zero discount and zero volume change produce £0.00 profit change. Filtering to product 22197 shows £5,982.27 spend while the full budget stays at £15,173.
+The last two tables are disconnected. The promotion measures read their whole-number selections directly.
 
-## Desktop project
+## Power BI Service
 
-[Retail.pbip](Retail.pbip) provides an alternative layout with the same measures. Open it in Power BI Desktop on Windows with both project folders alongside it. Refresh with `DataFolder` set to `Embedded`, or point that parameter to an absolute path containing the [processed CSVs](../data/processed).
+Run [Retail.dax](Retail.dax) in DAX query view and save the 37 measures. Compare [Acceptance.dax](Acceptance.dax) with the [14 reference results](web-check.csv). Zero discount and zero growth leave profit unchanged. Product 22197 accounts for £5,982.27 of spend. The budget stays at £15,173 when filtered.
 
-Run `python powerbi/verify.py` from the repository root to check inputs, formulas, field references and the 43 visual definitions. The project passed [Fabric schema](https://github.com/microsoft/json-schemas/tree/ff6f4de9bac79146c5d1e2e5bdf8b6203efb82e2/fabric) and [theme](https://github.com/microsoft/powerbi-desktop-samples/tree/5b70f4219e748558394ecec59ba08c8fdd05e964/Report%20Theme%20JSON%20Schema) validation. Interactive testing covered the Service report. Desktop refresh and rendering remain unverified.
+## Power BI Desktop
 
-[Methods and assumptions](../docs/methods.md) · [Data sources](../docs/sources.md)
+Open [Retail.pbip](Retail.pbip) on Windows with both project folders. Refresh using `DataFolder = Embedded` or the absolute path to the [processed CSVs](../data/processed).
+
+The Desktop layout passed [schema](https://github.com/microsoft/json-schemas/tree/ff6f4de9bac79146c5d1e2e5bdf8b6203efb82e2/fabric) and [theme](https://github.com/microsoft/powerbi-desktop-samples/tree/5b70f4219e748558394ecec59ba08c8fdd05e964/Report%20Theme%20JSON%20Schema) checks. Run `python powerbi/verify.py` to check inputs, measures and 43 report objects. Interactive tests covered the Service report only.
+
+[Methods](../docs/methods.md) · [Sources](../docs/sources.md)

@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'02    /    How reliable is the demand estimate? Four-week blocks     /     First four for model selection     /     Last two for testing     /     Lower error is better'"
+                  "Value": "'02    /    How reliable is the demand estimate? Four-week forecasts     /     Four validation periods     /     Two test periods'"
                 }
               }
             }
@@ -78,7 +78,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Four-week blocks     /     First four for model selection     /     Last two for testing     /     Lower error is better",
+                    "value": "Four-week forecasts     /     Four validation periods     /     Two test periods",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

@@ -1,4 +1,4 @@
-"""Build the native Power BI model, report definition and web reconstruction guide."""
+"""Generate the Power BI model, report, DAX query and field map."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from textwrap import indent
 
-from report import DEFINITION, REPORT, SCHEMA, THEME, pages
+from report import DEFINITION, HEIGHT, REPORT, SCHEMA, SKU, THEME, WIDTH, pages
 
 from model import COUNT, GBP, MEASURES, RATE, semantic_model
 
@@ -22,71 +22,67 @@ def write(path: Path, obj: dict) -> None:
 
 
 def web_reference(report_pages: list) -> str:
-    """Keep the web checklist and formulas in lockstep with the PBIR project."""
-    block = chr(96) * 3
+    """Document the native project without duplicating the DAX query."""
+    count = sum(len(group) for group in MEASURES.values())
     lines = [
-        "# Power BI web reference",
+        "# Power BI field map",
+        "",
+        f"[Data model](README.md) · [{count} DAX measures](Retail.dax) · [Service report](Report-preview.pdf)",
         "",
         (
-            "Follow [the import steps](README.md) first. Create measures under Products in the order shown. "
-            "The last section lists the fields for each visual."
+            f"The Desktop project uses a {WIDTH:,} × {HEIGHT:,} canvas. Each page filters by `{SKU}`. "
+            "Use unsummarised columns and raw dates. Unqualified names indicate measures."
         ),
         "",
+        "| Display format | Measures |",
+        "|---|---|",
     ]
-    formats = {
-        GBP: "GBP, two decimals",
-        COUNT: "Whole number",
-        RATE: "Percentage, one decimal",
-    }
-    for group, measures in MEASURES.items():
-        lines += ["## " + group, ""]
-        for name, dax, fmt in measures:
-            lines += [
-                f"### {name} · {formats[fmt]}",
-                "",
-                block + "dax",
-                f"{name} = {dax}",
-                block,
-                "",
-            ]
-    lines += [
-        "## Build the pages",
-        "",
-        (
-            "Bare field names refer to measures. Use each column as listed, "
-            "with no summarization. Use the raw date field for time axes. The source report uses a "
-            "1,440 × 904 canvas. All charts and tables respond to the product selector where applicable."
-        ),
-        "",
-    ]
+    for fmt, label in (
+        (GBP, "GBP · 2 decimals"),
+        (RATE, "Percentage · 2 decimals"),
+        (COUNT, "Whole number"),
+    ):
+        fields = [
+            name
+            for measures in MEASURES.values()
+            for name, _, unit in measures
+            if unit == fmt
+        ]
+        lines.append(f"| {label} | {', '.join(fields)} |")
+    lines.append("")
     types = {
         "slicer": "Dropdown",
         "tableEx": "Table",
-        "cardVisual": "Card",
         "clusteredBarChart": "Clustered bar",
         "lineChart": "Line",
     }
     for page in report_pages:
-        lines += [
-            "### " + page.metadata["displayName"],
-            "",
-            "| Visual | Title | Fields in order | Sort |",
-            "|---|---|---|---|",
+        visuals = [item["visual"] for item in page.visuals.values()]
+        cards = [
+            vis["query"]["queryState"]["Data"]["projections"][0]["displayName"]
+            for vis in visuals
+            if vis["visualType"] == "cardVisual"
         ]
-        for item in page.visuals.values():
-            vis = item["visual"]
-            if "query" not in vis:
+        lines += [
+            "## " + " ".join(page.metadata["displayName"].split()),
+            "",
+            "**Cards** · " + ", ".join(cards),
+            "",
+            "| Visual | Fields in order | Sort |",
+            "|---|---|---|",
+        ]
+        for vis in visuals:
+            if vis["visualType"] not in types:
                 continue
-            title = vis["visualContainerObjects"]["title"][0]["properties"]["text"][
-                "expr"
-            ]["Literal"]["Value"]
             fields = [
                 p["queryRef"] if "Column" in p["field"] else p["displayName"]
                 for r in vis["query"]["queryState"].values()
                 for p in r["projections"]
             ]
+            if vis["visualType"] == "slicer" and fields == [SKU]:
+                continue
             order = vis["query"].get("sortDefinition", {}).get("sort", [])
-            sort = ""
+            sort = "—"
             if order:
                 sort = (
                     next(iter(order[0]["field"].values()))["Property"]
@@ -94,7 +90,7 @@ def web_reference(report_pages: list) -> str:
                     + order[0]["direction"].lower()
                 )
             lines.append(
-                f"| {types[vis['visualType']]} | {title[1:-1]} | {', '.join(fields)} | {sort} |"
+                f"| {types[vis['visualType']]} | {', '.join(fields)} | {sort} |"
             )
         lines.append("")
     return "\n".join(lines)

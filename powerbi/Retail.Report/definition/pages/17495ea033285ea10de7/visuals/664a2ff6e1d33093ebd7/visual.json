@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'WAPE divides total absolute SKU errors by actual units. The median narrowly trails the baseline on the full test set. Low and high cases reuse each product’s past errors. Check holiday demand separately.'"
+                  "Value": "'WAPE divides total absolute error by units sold. The eight-week mean narrowly beat the median in testing.'"
                 }
               }
             }
@@ -65,7 +65,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "WAPE divides total absolute SKU errors by actual units. The median narrowly trails the baseline on the full test set. Low and high cases reuse each product’s past errors. Check holiday demand separately.",
+                    "value": "WAPE divides total absolute error by units sold. The eight-week mean narrowly beat the median in testing.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

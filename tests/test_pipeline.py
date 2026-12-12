@@ -28,7 +28,7 @@ def read_table(name, folder=DATA, **options):
 
 
 class TemporaryFiles(unittest.TestCase):
-    """Keep generated files separate from the portfolio's published data."""
+    """Isolate test outputs from the published data."""
 
     def setUp(self):
         work = tempfile.TemporaryDirectory()

@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'01    /    Where does revenue come from? UK merchandise     /     24 repeat sellers     /     7 Dec 2009 – 4 Dec 2011     /     GBP'"
+                  "Value": "'01    /    Where does revenue come from? 24 UK products     /     7 Dec 2009 – 4 Dec 2011     /     GBP'"
                 }
               }
             }
@@ -78,7 +78,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK merchandise     /     24 repeat sellers     /     7 Dec 2009 – 4 Dec 2011     /     GBP",
+                    "value": "24 UK products     /     7 Dec 2009 – 4 Dec 2011     /     GBP",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

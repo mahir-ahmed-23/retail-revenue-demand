@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'04    /    How much stock should we commit to? Illustrative orders     /     5 Dec 2011 – 1 Jan 2012     /     Simulated stock, costs and lead times'"
+                  "Value": "'04    /    How much stock should we commit to? 5 Dec 2011 – 1 Jan 2012     /     Simulated stock, costs and lead times'"
                 }
               }
             }
@@ -78,7 +78,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Illustrative orders     /     5 Dec 2011 – 1 Jan 2012     /     Simulated stock, costs and lead times",
+                    "value": "5 Dec 2011 – 1 Jan 2012     /     Simulated stock, costs and lead times",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

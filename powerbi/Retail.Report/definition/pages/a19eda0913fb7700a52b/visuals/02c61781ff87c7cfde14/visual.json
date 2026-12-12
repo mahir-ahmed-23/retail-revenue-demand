@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Product mix  ·  select a row to focus the charts'"
+                  "Value": "'Sales by product'"
                 }
               }
             }
@@ -69,7 +69,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Product mix  ·  select a row to focus the charts'"
+                  "Value": "'Sales by product'"
                 }
               }
             },

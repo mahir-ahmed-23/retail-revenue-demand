@@ -255,7 +255,7 @@ def sales() -> Page:
         1,
         "Sales",
         "Where does revenue come from?",
-        "UK merchandise     /     24 repeat sellers     /     7 Dec 2009 – 4 Dec 2011     /     GBP",
+        "24 UK products     /     7 Dec 2009 – 4 Dec 2011     /     GBP",
     )
     page.cards(["Gross sales", "Cancellations", "Net sales", "Cancelled share"])
     page.chart(
@@ -273,13 +273,12 @@ def sales() -> Page:
     )
     page.table(
         (24, 572, 864, 230),
-        "Product mix  ·  select a row to focus the charts",
+        "Sales by product",
         [SKU, "Products.product", "Sold units", "Net sales", "Cancelled share"],
         "Net sales",
     )
     page.note(
-        "Cancellations are a proxy for returns. Net sales subtract their recorded value from gross sales. "
-        "These figures describe the selected range of products only."
+        "Net sales deduct cancellations from gross sales. Cancellations approximate returns."
     )
     return page
 
@@ -289,12 +288,12 @@ def forecast() -> Page:
         2,
         "Forecast",
         "How reliable is the demand estimate?",
-        "Four-week blocks     /     First four for model selection     /     Last two for testing     /     Lower error is better",
+        "Four-week forecasts     /     Four validation periods     /     Two test periods",
     )
     page.cards(["Next four weeks", "Validation WAPE", "Test WAPE", "Test baseline"])
     page.chart(
         (24, 258, 826, 274),
-        "Unit totals by forecast start  ·  actual, recent median and eight-week mean",
+        "Units by forecast start",
         "Backtest.origin",
         ["Actual units", "Model units", "Baseline units"],
     )
@@ -307,7 +306,7 @@ def forecast() -> Page:
     )
     page.table(
         (24, 548, 1392, 254),
-        "5 Dec 2011 – 1 Jan 2012  ·  demand in units and past error range by SKU",
+        "Demand by product  ·  5 Dec 2011 – 1 Jan 2012",
         [
             SKU,
             "Products.product",
@@ -320,8 +319,7 @@ def forecast() -> Page:
         "Next four weeks",
     )
     page.note(
-        "WAPE divides total absolute SKU errors by actual units. The median narrowly trails the baseline on the full test set. "
-        "Low and high cases reuse each product’s past errors. Check holiday demand separately."
+        "WAPE divides total absolute error by units sold. The eight-week mean narrowly beat the median in testing."
     )
     return page
 
@@ -331,7 +329,7 @@ def promotion() -> Page:
         3,
         "Promotion",
         "Would a discount earn more gross profit?",
-        "Illustrative pricing     /     Four weeks from 5 Dec 2011     /     No inventory cap     /     Costs assumed",
+        "5 Dec 2011 – 1 Jan 2012     /     Unlimited stock     /     Simulated costs and growth",
     )
     page.cards(["Profit change", "Regular profit", "Promo profit", "Profit change pct"])
     page.selector((24, 258, 310, 96), "Discount %  ·  default 10", "DiscountChoice.pct")
@@ -353,7 +351,7 @@ def promotion() -> Page:
     )
     page.table(
         (622, 370, 794, 432),
-        "Volume and gross profit  ·  largest losses first",
+        "Volume and gross profit by product",
         [
             SKU,
             "Next four weeks",
@@ -366,8 +364,7 @@ def promotion() -> Page:
         "Ascending",
     )
     page.note(
-        "Choose one percentage per control. An empty or multiple selection restores that control’s default. "
-        "Unit growth is an assumption. Check the gross profit change before approving a discount."
+        "Choose one value per control. Empty or multiple selections restore the default for that control."
     )
     return page
 
@@ -377,7 +374,7 @@ def replenishment() -> Page:
         4,
         "Inventory",
         "How much stock should we commit to?",
-        "Illustrative orders     /     5 Dec 2011 – 1 Jan 2012     /     Simulated stock, costs and lead times",
+        "5 Dec 2011 – 1 Jan 2012     /     Simulated stock, costs and lead times",
     )
     page.cards(["Order spend", "Holiday spend", "Profit at risk", "Early risk SKUs"])
     page.chart(
@@ -389,13 +386,13 @@ def replenishment() -> Page:
     )
     page.table(
         (550, 258, 866, 102),
-        "Portfolio budget  ·  fixed across SKU selections",
+        "Budget across all products",
         ["Total budget", "Portfolio spend", "Budget left"],
         "Portfolio spend",
     )
     page.table(
         (550, 376, 866, 206),
-        "Purchase priorities  ·  base case in units",
+        "Order priorities  ·  base case",
         [
             "Products.priority",
             SKU,
@@ -410,7 +407,7 @@ def replenishment() -> Page:
     )
     page.table(
         (550, 598, 866, 204),
-        "Before ordering  ·  check cover until first delivery",
+        "Stock cover until delivery",
         [
             SKU,
             "Products.lead_days",
@@ -422,8 +419,7 @@ def replenishment() -> Page:
         "Early risk SKUs",
     )
     page.note(
-        "Early risk flags stock that may run out before delivery. Profit at risk assumes timely receipts. "
-        "The holiday case applies last year’s slowdown. Confirm the trading calendar before committing cash."
+        "Early risk flags shortages before delivery. Profit at risk assumes on-time receipts. Check holiday trading dates before ordering."
     )
     return page
 

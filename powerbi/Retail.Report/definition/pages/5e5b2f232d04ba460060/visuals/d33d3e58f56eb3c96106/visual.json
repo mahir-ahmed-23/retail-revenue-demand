@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Purchase priorities  ·  base case in units'"
+                  "Value": "'Order priorities  ·  base case'"
                 }
               }
             }
@@ -69,7 +69,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Purchase priorities  ·  base case in units'"
+                  "Value": "'Order priorities  ·  base case'"
                 }
               }
             },

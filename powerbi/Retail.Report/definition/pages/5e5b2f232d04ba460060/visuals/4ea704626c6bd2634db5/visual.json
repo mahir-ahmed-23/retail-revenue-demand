@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Early risk flags stock that may run out before delivery. Profit at risk assumes timely receipts. The holiday case applies last year’s slowdown. Confirm the trading calendar before committing cash.'"
+                  "Value": "'Early risk flags shortages before delivery. Profit at risk assumes on-time receipts. Check holiday trading dates before ordering.'"
                 }
               }
             }
@@ -65,7 +65,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Early risk flags stock that may run out before delivery. Profit at risk assumes timely receipts. The holiday case applies last year’s slowdown. Confirm the trading calendar before committing cash.",
+                    "value": "Early risk flags shortages before delivery. Profit at risk assumes on-time receipts. Check holiday trading dates before ordering.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

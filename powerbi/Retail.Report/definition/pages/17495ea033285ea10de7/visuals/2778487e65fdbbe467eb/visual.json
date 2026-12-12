@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'5 Dec 2011 – 1 Jan 2012  ·  demand in units and past error range by SKU'"
+                  "Value": "'Demand by product  ·  5 Dec 2011 – 1 Jan 2012'"
                 }
               }
             }
@@ -69,7 +69,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'5 Dec 2011 – 1 Jan 2012  ·  demand in units and past error range by SKU'"
+                  "Value": "'Demand by product  ·  5 Dec 2011 – 1 Jan 2012'"
                 }
               }
             },

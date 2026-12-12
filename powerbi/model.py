@@ -1,4 +1,4 @@
-"""Power Query sources and reviewed DAX definitions for the retail model."""
+"""Power Query sources and DAX measures for the retail model."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ MONEY = {
 
 GBP = '"£"#,0.00;-"£"#,0.00;"£"0.00'
 COUNT = "#,0;-#,0;0"
-RATE = "0.0%;-0.0%;0.0%"
+RATE = "0.00%;-0.00%;0.00%"
 DATE_FORMAT = "dd MMM yyyy"
 
 

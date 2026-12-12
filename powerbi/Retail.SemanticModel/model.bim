@@ -179,7 +179,7 @@
             "expression": [
               "DIVIDE ( [Cancellations], [Gross sales] )"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "01 Sales"
           },
           {
@@ -222,7 +222,7 @@
               "    [Actual units]",
               ")"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "02 Forecast"
           },
           {
@@ -233,7 +233,7 @@
               "    [Actual units]",
               ")"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "02 Forecast"
           },
           {
@@ -241,7 +241,7 @@
             "expression": [
               "CALCULATE ( [WAPE], 'Backtest'[split] = \"validation\" )"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "02 Forecast"
           },
           {
@@ -249,7 +249,7 @@
             "expression": [
               "CALCULATE ( [WAPE], 'Backtest'[split] = \"test\" )"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "02 Forecast"
           },
           {
@@ -257,7 +257,7 @@
             "expression": [
               "CALCULATE ( [Baseline WAPE], 'Backtest'[split] = \"test\" )"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "02 Forecast"
           },
           {
@@ -289,7 +289,7 @@
             "expression": [
               "DIVIDE ( SELECTEDVALUE ( 'DiscountChoice'[pct], 10 ), 100 )"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "03 Promotion"
           },
           {
@@ -297,7 +297,7 @@
             "expression": [
               "DIVIDE ( SELECTEDVALUE ( 'GrowthChoice'[pct], 20 ), 100 )"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "03 Promotion"
           },
           {
@@ -380,7 +380,7 @@
             "expression": [
               "DIVIDE ( [Profit change], [Regular profit] )"
             ],
-            "formatString": "0.0%;-0.0%;0.0%",
+            "formatString": "0.00%;-0.00%;0.00%",
             "displayFolder": "03 Promotion"
           },
           {

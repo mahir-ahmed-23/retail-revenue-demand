@@ -49,7 +49,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Choose one percentage per control. An empty or multiple selection restores that control’s default. Unit growth is an assumption. Check the gross profit change before approving a discount.'"
+                  "Value": "'Choose one value per control. Empty or multiple selections restore the default for that control.'"
                 }
               }
             }
@@ -65,7 +65,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Choose one percentage per control. An empty or multiple selection restores that control’s default. Unit growth is an assumption. Check the gross profit change before approving a discount.",
+                    "value": "Choose one value per control. Empty or multiple selections restore the default for that control.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

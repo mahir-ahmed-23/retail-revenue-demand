@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Test pricing and purchasing decisions for 24 products using historical UK retail sales. An independent case study by Mahir Ahmed."
+      content="Explore pricing and inventory decisions for 24 UK retail products. A personal project by Mahir Ahmed."
     />
     <title>Retail revenue &amp; demand · Mahir Ahmed</title>
     <style>
@@ -166,8 +166,7 @@
             </table>
           </div>
           <p class="hint">
-            Prices and units round by product. Inventory always covers the full
-            range.
+            Prices and units are rounded per product. The inventory plan includes all 24 products.
           </p>
         </div>
       </section>
@@ -225,9 +224,7 @@
             <button id="download" class="action">Download CSV</button>
           </div>
           <p class="note">
-            Orders cover sales first, then the buffer. Products with the most
-            gross profit at risk come first. Early risk means stock could run
-            out before delivery.
+            Fund sales before buffer stock. Prioritise products with the most gross profit at risk.
           </p>
           <div
             class="tabular"
@@ -261,12 +258,10 @@
             <label for="testItem">Product</label
             ><select id="testItem"></select>
             <p class="divider note">
-              We used four periods to select the method and two later periods to
-              test it.
+              The first four periods determine the method. The last two test it.
             </p>
             <p class="note">
-              The forecast uses four times the median of the previous eight
-              weeks. The baseline uses their mean.
+              The four-week forecast uses the median weekly sales of the prior eight weeks. The baseline uses the mean.
             </p>
           </aside>
           <div>
@@ -281,8 +276,7 @@
               </div>
               <div class="spark" id="periods"></div>
               <p class="note">
-                Actual units above each pair, forecast below. Dates mark the
-                start of each period in 2011.
+                Actual units above, forecast below. Each date starts a four-week period in 2011.
               </p>
               <div class="reason" id="testNote"></div>
             </div>
@@ -308,8 +302,7 @@
             </table>
           </div>
           <p class="hint">
-            The blend performed best on the final test. Switching to it now
-            would require a new independent test.
+            The blend won the final test. Validate it on fresh data before switching.
           </p>
         </div>
       </section>
@@ -328,8 +321,7 @@
             <p class="kicker">Investigation plan</p>
             <h2>Check the path to the cart</h2>
             <p class="spacer">
-              Check cart tracking by device. Then review where shoppers see the
-              price and stock status.
+              Check cart tracking by device, then review price and stock visibility.
             </p>
             <div class="tabular">
               <table aria-label="GA4 stage drop">
@@ -345,9 +337,7 @@
             </div>
             <p class="divider note" id="eventNote"></p>
             <p class="note">
-              Sessions may cross midnight or include multiple products. Missing
-              transaction IDs limit order counts. This store is separate from
-              the UK forecast.
+              Sessions can span midnight or multiple products. Missing transaction IDs limit order counts. This sample covers a different store.
             </p>
           </div>
         </div>
