@@ -147,7 +147,8 @@ select:hover {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-a:focus-visible {
+a:focus-visible,
+.tabular:focus-visible {
   outline: 3px solid #d2780e;
   outline-offset: 2px;
 }
@@ -226,8 +227,11 @@ h2 {
   letter-spacing: -0.036em;
   font-weight: 630;
 }
+aside h2,
 h3 {
   font-size: 17px;
+  font-weight: 650;
+  letter-spacing: normal;
   line-height: 1.3;
 }
 p {
@@ -246,16 +250,16 @@ select {
   margin-top: 7px;
   text-overflow: ellipsis;
 }
-output {
+label.spread span {
   font-size: 18px;
   color: var(--teal);
   font-weight: 700;
 }
 input[type="range"] {
   display: block;
-  margin: 11px 0 1px;
+  margin: 5px 0 0;
   width: 100%;
-  height: 18px;
+  height: 30px;
 }
 .ticks,
 .note,
@@ -605,6 +609,10 @@ footer p + p {
     gap: 11px;
   }
   .resources a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    gap: 3px;
     font-size: 12px;
   }
   .brand {
@@ -631,7 +639,7 @@ footer p + p {
   }
   nav {
     flex: 1;
-    gap: 0;
+    gap: 4px;
     justify-content: space-between;
   }
   nav button,
@@ -724,7 +732,7 @@ footer p + p {
   label.spread {
     display: block;
   }
-  output {
+  label.spread span {
     font-size: 16px;
   }
   .action {
@@ -736,8 +744,8 @@ footer p + p {
   .pill {
     font-size: 11px;
   }
-  .controls select {
-    font-size: 13px;
+  select {
+    font-size: 16px;
   }
   h2 {
     font-size: 24px;
@@ -838,6 +846,7 @@ footer p + p {
               href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Report.pdf"
               target="_blank"
               rel="noopener"
+              aria-label="Power BI report (PDF)"
               >Power BI<span> report</span>
               <svg
                 class="arrow"
@@ -856,6 +865,7 @@ footer p + p {
             <a
               href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Planner.xlsx"
               download
+              aria-label="Excel planner (download XLSX)"
               >Excel<span> planner</span> ↓</a
             >
             <a
@@ -885,10 +895,10 @@ footer p + p {
         </p>
         <div class="nav">
           <nav aria-label="Analysis">
-            <button data-view="price" aria-pressed="true">Pricing</button>
-            <button data-view="order" aria-pressed="false">Inventory</button>
-            <button data-view="check" aria-pressed="false">Forecast</button>
-            <button data-view="funnel" aria-pressed="false">Web funnel</button>
+            <button data-view="price" aria-controls="price" aria-pressed="true">Pricing</button>
+            <button data-view="order" aria-controls="order" aria-pressed="false">Inventory</button>
+            <button data-view="check" aria-controls="check" aria-pressed="false">Forecast</button>
+            <button data-view="funnel" aria-controls="funnel" aria-pressed="false">Web funnel</button>
           </nav>
           <button
             id="reset"
@@ -911,7 +921,7 @@ footer p + p {
       <section id="price" aria-label="Promotion">
         <div class="grid">
           <aside class="box">
-            <h3>Promotion</h3>
+            <h2>Promotion</h2>
             <div class="controls">
               <div>
                 <label for="item">Product</label
@@ -919,7 +929,7 @@ footer p + p {
               </div>
               <div>
                 <label for="discount" class="spread"
-                  >Discount <output id="disc"></output></label
+                  >Discount <span id="disc" aria-hidden="true"></span></label
                 ><input
                   id="discount"
                   type="range"
@@ -927,13 +937,13 @@ footer p + p {
                   max="40"
                   value="10"
                 />
-                <div class="ticks"><span>0%</span><span>40%</span></div>
+                <div class="ticks" aria-hidden="true"><span>0%</span><span>40%</span></div>
               </div>
               <div>
                 <label for="uplift" class="spread"
-                  >Volume lift <output id="up"></output></label
+                  >Volume lift <span id="up" aria-hidden="true"></span></label
                 ><input id="uplift" type="range" min="0" max="80" value="20" />
-                <div class="ticks"><span>0%</span><span>80%</span></div>
+                <div class="ticks" aria-hidden="true"><span>0%</span><span>80%</span></div>
               </div>
             </div>
             <p class="divider note" id="detail"></p>
@@ -963,7 +973,7 @@ footer p + p {
             <h3>Scenario comparison</h3>
             <button class="action" id="tryOrder">Check inventory →</button>
           </div>
-          <div class="tabular">
+          <div class="tabular" role="region" aria-label="Pricing comparison">
             <table aria-label="Projected pricing outcomes">
               <thead>
                 <tr>
@@ -979,14 +989,14 @@ footer p + p {
             </table>
           </div>
           <p class="hint">
-            Prices and units are rounded per product. The inventory plan includes all 24 products.
+            Prices and units are rounded per product. The inventory plan covers all 24 products.
           </p>
         </div>
       </section>
       <section id="order" hidden aria-label="Order plan">
         <div class="grid">
           <aside class="box">
-            <h3>Order plan</h3>
+            <h2>Order plan</h2>
             <div class="controls">
               <div>
                 <label for="mode">Scenario</label
@@ -998,7 +1008,7 @@ footer p + p {
               </div>
               <div>
                 <label for="cash" class="spread"
-                  >Budget <output id="cashLabel"></output></label
+                  >Budget <span id="cashLabel" aria-hidden="true"></span></label
                 ><input
                   id="cash"
                   type="range"
@@ -1006,13 +1016,13 @@ footer p + p {
                   min="0"
                   max="75000"
                 />
-                <div class="ticks"><span>£0</span><span>£75,000</span></div>
+                <div class="ticks" aria-hidden="true"><span>£0</span><span>£75,000</span></div>
               </div>
               <div>
                 <label for="safety" class="spread"
-                  >Buffer <output id="bufferLabel"></output></label
+                  >Buffer <span id="bufferLabel" aria-hidden="true"></span></label
                 ><input id="safety" type="range" min="0" max="30" value="10" />
-                <div class="ticks"><span>0%</span><span>30%</span></div>
+                <div class="ticks" aria-hidden="true"><span>0%</span><span>30%</span></div>
               </div>
             </div>
             <p class="divider note" id="buyNote"></p>
@@ -1041,8 +1051,8 @@ footer p + p {
           </p>
           <div
             class="tabular"
-            tabindex="0"
-            aria-label="Scroll to view all order amounts"
+            role="region"
+            aria-label="Order details"
           >
             <table id="orderRows" aria-label="Purchase priorities">
               <thead>
@@ -1067,18 +1077,18 @@ footer p + p {
       <section id="check" hidden aria-label="Forecast review">
         <div class="grid">
           <aside class="box">
-            <h3>Forecast method</h3>
+            <h2>Forecast method</h2>
             <label for="testItem">Product</label
             ><select id="testItem"></select>
             <p class="divider note">
-              The first four periods determine the method. The last two test it.
+              The first four periods informed the choice of method. The last two tested it.
             </p>
             <p class="note">
-              The four-week forecast uses the median weekly sales of the prior eight weeks. The baseline uses the mean.
+              The forecast multiplies median weekly sales over eight weeks by four. The baseline uses the mean.
             </p>
           </aside>
           <div>
-            <div class="metrics" id="checkMetrics"></div>
+            <div class="metrics" id="checkMetrics" aria-live="polite"></div>
             <div class="box">
               <p class="kicker">Units sold by four-week period</p>
               <h2>Where did the forecast miss?</h2>
@@ -1101,7 +1111,7 @@ footer p + p {
             Weighted absolute percentage error (WAPE) divides the sum of
             absolute product-level misses by total units sold. Lower is better.
           </p>
-          <div class="tabular">
+          <div class="tabular" role="region" aria-label="Forecast comparison">
             <table aria-label="Forecast errors">
               <thead>
                 <tr>
@@ -1115,7 +1125,7 @@ footer p + p {
             </table>
           </div>
           <p class="hint">
-            The blend won the final test. Validate it on fresh data before switching.
+            The blend had the lowest test error. Validate it on fresh data before switching.
           </p>
         </div>
       </section>
@@ -1132,11 +1142,11 @@ footer p + p {
           </div>
           <div class="box">
             <p class="kicker">Investigation plan</p>
-            <h2>Check the path to the cart</h2>
+            <h2>Start with product pages</h2>
             <p class="spacer">
-              Check cart tracking by device, then review price and stock visibility.
+              Verify cart tracking by device. Check how clearly each page shows price and availability.
             </p>
-            <div class="tabular">
+            <div class="tabular" role="region" aria-label="Conversion losses">
               <table aria-label="GA4 stage drop">
                 <thead>
                   <tr>
@@ -1212,6 +1222,10 @@ const sum = (rows, key) => rows.reduce((v, r) => v + r[key], 0);
 const write = (id, txt) => {
   $(id).textContent = txt;
 };
+function showRange(input, label, text) {
+  write(label, text);
+  $(input).setAttribute("aria-valuetext", text);
+}
 const fill = (id, html) => {
   $(id).innerHTML = html;
 };
@@ -1258,8 +1272,8 @@ function promotion() {
   );
   const d = +$("discount").value,
     u = +$("uplift").value;
-  write("disc", d + "%");
-  write("up", "+" + u + "%");
+  showRange("discount", "disc", d + "%");
+  showRange("uplift", "up", "+" + u + "%");
   const base = totals(rows);
   const project = (growth) => totals(rows.map((r) => deal(r, d, growth)));
   const alt = project(u);
@@ -1296,7 +1310,9 @@ function promotion() {
       ? "Keep regular prices"
       : diff === 0
         ? "Gross profit is unchanged"
-        : "Check supply before discounting",
+        : d === 0
+          ? "Check supply for higher sales"
+          : "Check supply before discounting",
   );
   const direction = (delta) =>
     delta > 0
@@ -1304,9 +1320,10 @@ function promotion() {
       : delta < 0
         ? "falls by " + money(-delta)
         : "is unchanged";
+  const pricing = d ? "At " + d + "% off" : "At regular prices";
   write(
     "tradeoff",
-    `At ${d}% off and ${u}% volume growth, revenue ${direction(alt.revenue - base.revenue)}.`,
+    `${pricing} and ${u}% volume growth, revenue ${direction(alt.revenue - base.revenue)}.`,
   );
   const peak = Math.max(1, base.gp, alt.gp);
   fill(
@@ -1324,7 +1341,7 @@ function promotion() {
       : "No extra sales needed to match profit"
     : "Even 80% more volume falls short";
   const sentence = meets
-    ? `${number(project(threshold).q)} units yield ${money(project(threshold).gp)} in gross profit. Volume steps are 1%.`
+    ? `${number(project(threshold).q)} units yield ${money(project(threshold).gp)} in gross profit. Growth is tested in 1% steps.`
     : "Try a smaller discount.";
   callout("threshold", title, sentence);
   $("match").hidden = !meets;
@@ -1379,13 +1396,13 @@ function order() {
   const mode = $("mode").value,
     cash = +$("cash").value,
     safety = +$("safety").value;
-  write("cashLabel", "£" + number(cash));
-  write("bufferLabel", safety + "%");
+  showRange("cash", "cashLabel", "£" + number(cash));
+  showRange("safety", "bufferLabel", safety + "%");
   const notes = {
-    base: "The base case uses the eight-week median. Confirm holiday trading dates before ordering.",
+    base: "Based on eight weeks of sales. Confirm holiday opening dates before ordering.",
     promo: `${d}% off and ${u}% more units across all products. Adjust both in Pricing.`,
     holiday:
-      "One prior holiday period suggests 36.19% of regular demand. Treat this as a sensitivity check.",
+      "This scenario assumes 36.19% of regular demand, based on one previous holiday period.",
   };
   write("buyNote", notes[mode]);
   const rows = plan(mode, cash * 100, safety, d, u);
@@ -1543,7 +1560,9 @@ function forecast() {
           month: "short",
           timeZone: "UTC",
         });
-        return `<div class="group ${i > 3 ? "test" : ""}" aria-label="${label}, actual ${a}, forecast ${f}"><b>${number(a)}</b><div class="pair"><i style="height:${(100 * a) / peak}%"></i><i style="height:${(100 * f) / peak}%"></i></div><b>${number(f)}</b>${label}</div>`;
+        const stage = i > 3 ? "Final test" : "Validation";
+        const summary = `${stage}, ${label} 2011. Actual ${number(a)} units, forecast ${number(f)} units.`;
+        return `<div class="group ${i > 3 ? "test" : ""}" role="img" aria-label="${summary}"><b>${number(a)}</b><div class="pair"><i style="height:${(100 * a) / peak}%"></i><i style="height:${(100 * f) / peak}%"></i></div><b>${number(f)}</b>${label}</div>`;
       })
       .join(""),
   );
@@ -1613,7 +1632,7 @@ function funnel() {
   );
   write(
     "eventNote",
-    `${number(c.source_events)} events across ${number(c.sessions)} observed sessions. Of ${c.purchase_sessions_any_path} sessions with a purchase event, ${c.purchase} completed every step in strictly increasing time order.`,
+    `${number(c.source_events)} events across ${number(c.sessions)} observed sessions. Of ${c.purchase_sessions_any_path} sessions with a purchase event, ${c.purchase} followed all four steps in order.`,
   );
 }
 function reset() {
@@ -1630,6 +1649,13 @@ for (const id of ["item", "testItem"]) {
   for (const r of data.panel)
     $(id).add(new Option(r.sku + " · " + r.name, r.sku));
 }
+// Only add a keyboard stop when a table needs horizontal scrolling.
+const tableObserver = new ResizeObserver((entries) => {
+  for (const { target } of entries)
+    target.tabIndex = target.scrollWidth > target.clientWidth ? 0 : -1;
+});
+for (const panel of document.querySelectorAll(".tabular"))
+  tableObserver.observe(panel);
 for (const b of document.querySelectorAll("nav button"))
   b.addEventListener("click", () => changeView(b.dataset.view));
 for (const id of ["item", "discount", "uplift"])
