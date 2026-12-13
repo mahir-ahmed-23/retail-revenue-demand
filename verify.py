@@ -15,6 +15,7 @@ CHECKS = [
     ("excel/planner.py",),
     ("powerbi/verify.py",),
     ("ba/check_decision.py",),
+    ("ba/price_chart.py", "--check"),
 ]
 
 

@@ -31,6 +31,38 @@ def validate_export(page, file):
             assert float(a[left]) == float(b[right]), (a, b)
 
 
+def check_keyboard_navigation(page):
+    """Follow the discount scenario into the inventory table without a pointer."""
+    page.set_viewport_size({"width": 390, "height": 845})
+    discount = page.get_by_role("slider", name="Discount", exact=True)
+    discount.press("Home")
+    assert discount.get_attribute("aria-valuetext") == "0%"
+    assert "regular prices" in page.inner_text("#tradeoff")
+    assert "discounting" not in page.inner_text("#verdict")
+    page.get_by_role("button", name="Reset all scenarios").press("Enter")
+    assert discount.get_attribute("aria-valuetext") == "10%"
+
+    page.locator("#tryOrder").press("Enter")
+    assert page.locator("#mode").evaluate("el => el === document.activeElement")
+    assert page.locator("#cash").get_attribute("aria-valuetext") == "£15,173"
+    table = page.get_by_role("region", name="Order details")
+    page.wait_for_selector('#order .tabular[tabindex="0"]')
+    page.locator("#download").press("Tab")
+    assert table.evaluate("el => el === document.activeElement")
+    page.keyboard.press("ArrowRight")
+    page.wait_for_function("document.querySelector('#order .tabular').scrollLeft > 0")
+
+    page.get_by_role("button", name="Forecast", exact=True).press("Enter")
+    assert page.locator("#checkMetrics").get_attribute("aria-live") == "polite"
+    periods = page.locator("#periods").get_by_role("img")
+    assert periods.count() == 6
+    assert periods.last.get_attribute("aria-label") == (
+        "Final test, 7 Nov 2011. Actual 43,826 units, forecast 22,444 units."
+    )
+    page.get_by_role("button", name="Reset all scenarios").press("Enter")
+    page.get_by_role("button", name="Pricing", exact=True).press("Enter")
+
+
 def exercise(page):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
@@ -44,6 +76,7 @@ def exercise(page):
     )
     page.goto((ROOT / "web/index.html").as_uri())
     page.set_default_timeout(3000)
+    check_keyboard_navigation(page)
     assert "−£2,702.54" in page.inner_text("#priceMetrics")
     assert "+34%" in page.inner_text("#threshold")
     page.locator("#match").click()
@@ -57,7 +90,13 @@ def exercise(page):
         page.set_viewport_size({"width": width, "height": 990 if width > 800 else 845})
         for view in ["price", "order", "check", "funnel"]:
             page.locator(f"button[data-view={view}]").click()
+            active = page.locator('nav button[aria-pressed="true"]')
+            assert active.get_attribute("aria-controls") == view
             assert page.locator("#" + view).is_visible()
+            page.wait_for_function("""() => {
+                const panel = document.querySelector('section:not([hidden]) .tabular');
+                return panel.tabIndex === (panel.scrollWidth > panel.clientWidth ? 0 : -1);
+            }""")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
                 width,
                 view,
@@ -107,7 +146,8 @@ def exercise(page):
     assert "83.36%" in page.inner_text("#funnelNote")
     assert not errors, errors
     print(
-        "Passed 20 viewport checks, 50 product selections, 2 CSV comparisons and scenario controls."
+        "Passed keyboard navigation, 20 viewport checks, 50 product selections, "
+        "2 CSV comparisons and scenario controls."
     )
 
 

@@ -2,20 +2,25 @@
 
 Power BI · Excel · SQL · Python · R
 
-[**Interactive dashboard**](https://mahir-ahmed-23.github.io/retail-revenue-demand/) · [Power BI report (PDF)](powerbi/Report-preview.pdf) · [Excel planner](excel/Retail_Planner.xlsx) · [Decision brief](briefing/Management_Brief.pdf)
+[**Interactive dashboard**](https://mahir-ahmed-23.github.io/retail-revenue-demand/) · [Power BI report (PDF)](https://mahir-ahmed-23.github.io/retail-revenue-demand/Report.pdf) · [Download Excel](https://mahir-ahmed-23.github.io/retail-revenue-demand/Planner.xlsx) · [Decision brief](https://mahir-ahmed-23.github.io/retail-revenue-demand/Brief.pdf)
 
 ## Would a 10% discount pay off?
 
-**Keep regular prices.** Selling 20% more units would lift revenue by £5,529.20 but cut gross profit by £2,702.54. At **33%** growth, gross profit still falls by £12.13. At **34%**, it rises by £193.35 before stock limits and campaign costs.
+**Keep regular prices.** Across 24 products over four weeks, selling 20% more units would raise revenue by £5,529.20 while cutting gross profit by **£2,702.54**, even with unlimited stock.
 
-| Four weeks · 24 products | Units | Revenue | Gross profit |
-| --- | ---: | ---: | ---: |
-| Regular prices | 32,722 | £68,671.86 | £27,490.58 |
-| 10% discount | 39,265 | £74,201.06 | £24,788.04 |
-| **Change** | **+6,543** | **+£5,529.20** | **−£2,702.54** |
+[![Gross profit compared with regular pricing. At 20% volume growth, gross profit falls £2,702.54. At 34%, it rises £193.35 before inventory limits and campaign costs.](docs/price-sensitivity.svg)](https://mahir-ahmed-23.github.io/retail-revenue-demand/)
 
-Check the holiday trading calendar before ordering. The base order costs **£15,172.83**. Repeating the prior holiday pattern cuts it to **£2,804.39**. Both previous year-ends had a week with no recorded sales.
+At 33% growth the offer still falls £12.13 short. At **34%**, it leaves just **£193.35** for campaign costs. In the dashboard, select **Test 34% lift** to compare the two prices.
 
-[Business rules](ba/README.md) · [SQL](sql/README.md) · [Forecast](docs/methods.md) · [Power BI model and DAX](powerbi/README.md) · [Reproduce](docs/verify.md)
+## How much stock should the buyer order?
 
-Sales adapted from D. Chen, [Online Retail II](https://doi.org/10.24432/C5CG6D), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Costs, inventory, delivery times, budget and promotion effects are simulated. The web funnel uses a [separate dataset](docs/sources.md).
+Confirm holiday opening dates first. Both prior year-ends included a week with no recorded sales.
+
+| Demand scenario | Units to order | Order cost |
+| --- | ---: | ---: |
+| Recent trading continues | 15,562 | £15,172.83 |
+| Last year’s holiday pattern repeats | 3,534 | £2,804.39 |
+
+[Buying rules](ba/README.md) · [SQL](sql/README.md) · [Forecast](docs/methods.md) · [Power BI and DAX](powerbi/README.md) · [Verification](docs/verify.md)
+
+Sales adapted from D. Chen, [Online Retail II](https://doi.org/10.24432/C5CG6D), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Costs, inventory, delivery times, budget and promotional demand are simulated. The web funnel uses a [separate dataset](docs/sources.md).

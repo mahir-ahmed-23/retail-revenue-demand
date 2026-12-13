@@ -48,6 +48,7 @@ python src/extract.py
 python src/prepare.py
 python src/model.py
 python web/build.py
+python ba/price_chart.py
 Rscript --vanilla analysis/forecast_risk.R
 python verify.py
 ```

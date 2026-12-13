@@ -25,6 +25,7 @@
               href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Report.pdf"
               target="_blank"
               rel="noopener"
+              aria-label="Power BI report (PDF)"
               >Power BI<span> report</span>
               <svg
                 class="arrow"
@@ -43,6 +44,7 @@
             <a
               href="https://mahir-ahmed-23.github.io/retail-revenue-demand/Planner.xlsx"
               download
+              aria-label="Excel planner (download XLSX)"
               >Excel<span> planner</span> ↓</a
             >
             <a
@@ -72,10 +74,10 @@
         </p>
         <div class="nav">
           <nav aria-label="Analysis">
-            <button data-view="price" aria-pressed="true">Pricing</button>
-            <button data-view="order" aria-pressed="false">Inventory</button>
-            <button data-view="check" aria-pressed="false">Forecast</button>
-            <button data-view="funnel" aria-pressed="false">Web funnel</button>
+            <button data-view="price" aria-controls="price" aria-pressed="true">Pricing</button>
+            <button data-view="order" aria-controls="order" aria-pressed="false">Inventory</button>
+            <button data-view="check" aria-controls="check" aria-pressed="false">Forecast</button>
+            <button data-view="funnel" aria-controls="funnel" aria-pressed="false">Web funnel</button>
           </nav>
           <button
             id="reset"
@@ -98,7 +100,7 @@
       <section id="price" aria-label="Promotion">
         <div class="grid">
           <aside class="box">
-            <h3>Promotion</h3>
+            <h2>Promotion</h2>
             <div class="controls">
               <div>
                 <label for="item">Product</label
@@ -106,7 +108,7 @@
               </div>
               <div>
                 <label for="discount" class="spread"
-                  >Discount <output id="disc"></output></label
+                  >Discount <span id="disc" aria-hidden="true"></span></label
                 ><input
                   id="discount"
                   type="range"
@@ -114,13 +116,13 @@
                   max="40"
                   value="10"
                 />
-                <div class="ticks"><span>0%</span><span>40%</span></div>
+                <div class="ticks" aria-hidden="true"><span>0%</span><span>40%</span></div>
               </div>
               <div>
                 <label for="uplift" class="spread"
-                  >Volume lift <output id="up"></output></label
+                  >Volume lift <span id="up" aria-hidden="true"></span></label
                 ><input id="uplift" type="range" min="0" max="80" value="20" />
-                <div class="ticks"><span>0%</span><span>80%</span></div>
+                <div class="ticks" aria-hidden="true"><span>0%</span><span>80%</span></div>
               </div>
             </div>
             <p class="divider note" id="detail"></p>
@@ -150,7 +152,7 @@
             <h3>Scenario comparison</h3>
             <button class="action" id="tryOrder">Check inventory →</button>
           </div>
-          <div class="tabular">
+          <div class="tabular" role="region" aria-label="Pricing comparison">
             <table aria-label="Projected pricing outcomes">
               <thead>
                 <tr>
@@ -166,14 +168,14 @@
             </table>
           </div>
           <p class="hint">
-            Prices and units are rounded per product. The inventory plan includes all 24 products.
+            Prices and units are rounded per product. The inventory plan covers all 24 products.
           </p>
         </div>
       </section>
       <section id="order" hidden aria-label="Order plan">
         <div class="grid">
           <aside class="box">
-            <h3>Order plan</h3>
+            <h2>Order plan</h2>
             <div class="controls">
               <div>
                 <label for="mode">Scenario</label
@@ -185,7 +187,7 @@
               </div>
               <div>
                 <label for="cash" class="spread"
-                  >Budget <output id="cashLabel"></output></label
+                  >Budget <span id="cashLabel" aria-hidden="true"></span></label
                 ><input
                   id="cash"
                   type="range"
@@ -193,13 +195,13 @@
                   min="0"
                   max="75000"
                 />
-                <div class="ticks"><span>£0</span><span>£75,000</span></div>
+                <div class="ticks" aria-hidden="true"><span>£0</span><span>£75,000</span></div>
               </div>
               <div>
                 <label for="safety" class="spread"
-                  >Buffer <output id="bufferLabel"></output></label
+                  >Buffer <span id="bufferLabel" aria-hidden="true"></span></label
                 ><input id="safety" type="range" min="0" max="30" value="10" />
-                <div class="ticks"><span>0%</span><span>30%</span></div>
+                <div class="ticks" aria-hidden="true"><span>0%</span><span>30%</span></div>
               </div>
             </div>
             <p class="divider note" id="buyNote"></p>
@@ -228,8 +230,8 @@
           </p>
           <div
             class="tabular"
-            tabindex="0"
-            aria-label="Scroll to view all order amounts"
+            role="region"
+            aria-label="Order details"
           >
             <table id="orderRows" aria-label="Purchase priorities">
               <thead>
@@ -254,18 +256,18 @@
       <section id="check" hidden aria-label="Forecast review">
         <div class="grid">
           <aside class="box">
-            <h3>Forecast method</h3>
+            <h2>Forecast method</h2>
             <label for="testItem">Product</label
             ><select id="testItem"></select>
             <p class="divider note">
-              The first four periods determine the method. The last two test it.
+              The first four periods informed the choice of method. The last two tested it.
             </p>
             <p class="note">
-              The four-week forecast uses the median weekly sales of the prior eight weeks. The baseline uses the mean.
+              The forecast multiplies median weekly sales over eight weeks by four. The baseline uses the mean.
             </p>
           </aside>
           <div>
-            <div class="metrics" id="checkMetrics"></div>
+            <div class="metrics" id="checkMetrics" aria-live="polite"></div>
             <div class="box">
               <p class="kicker">Units sold by four-week period</p>
               <h2>Where did the forecast miss?</h2>
@@ -288,7 +290,7 @@
             Weighted absolute percentage error (WAPE) divides the sum of
             absolute product-level misses by total units sold. Lower is better.
           </p>
-          <div class="tabular">
+          <div class="tabular" role="region" aria-label="Forecast comparison">
             <table aria-label="Forecast errors">
               <thead>
                 <tr>
@@ -302,7 +304,7 @@
             </table>
           </div>
           <p class="hint">
-            The blend won the final test. Validate it on fresh data before switching.
+            The blend had the lowest test error. Validate it on fresh data before switching.
           </p>
         </div>
       </section>
@@ -319,11 +321,11 @@
           </div>
           <div class="box">
             <p class="kicker">Investigation plan</p>
-            <h2>Check the path to the cart</h2>
+            <h2>Start with product pages</h2>
             <p class="spacer">
-              Check cart tracking by device, then review price and stock visibility.
+              Verify cart tracking by device. Check how clearly each page shows price and availability.
             </p>
-            <div class="tabular">
+            <div class="tabular" role="region" aria-label="Conversion losses">
               <table aria-label="GA4 stage drop">
                 <thead>
                   <tr>

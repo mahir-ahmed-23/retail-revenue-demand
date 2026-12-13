@@ -15,6 +15,10 @@ const sum = (rows, key) => rows.reduce((v, r) => v + r[key], 0);
 const write = (id, txt) => {
   $(id).textContent = txt;
 };
+function showRange(input, label, text) {
+  write(label, text);
+  $(input).setAttribute("aria-valuetext", text);
+}
 const fill = (id, html) => {
   $(id).innerHTML = html;
 };
@@ -61,8 +65,8 @@ function promotion() {
   );
   const d = +$("discount").value,
     u = +$("uplift").value;
-  write("disc", d + "%");
-  write("up", "+" + u + "%");
+  showRange("discount", "disc", d + "%");
+  showRange("uplift", "up", "+" + u + "%");
   const base = totals(rows);
   const project = (growth) => totals(rows.map((r) => deal(r, d, growth)));
   const alt = project(u);
@@ -99,7 +103,9 @@ function promotion() {
       ? "Keep regular prices"
       : diff === 0
         ? "Gross profit is unchanged"
-        : "Check supply before discounting",
+        : d === 0
+          ? "Check supply for higher sales"
+          : "Check supply before discounting",
   );
   const direction = (delta) =>
     delta > 0
@@ -107,9 +113,10 @@ function promotion() {
       : delta < 0
         ? "falls by " + money(-delta)
         : "is unchanged";
+  const pricing = d ? "At " + d + "% off" : "At regular prices";
   write(
     "tradeoff",
-    `At ${d}% off and ${u}% volume growth, revenue ${direction(alt.revenue - base.revenue)}.`,
+    `${pricing} and ${u}% volume growth, revenue ${direction(alt.revenue - base.revenue)}.`,
   );
   const peak = Math.max(1, base.gp, alt.gp);
   fill(
@@ -127,7 +134,7 @@ function promotion() {
       : "No extra sales needed to match profit"
     : "Even 80% more volume falls short";
   const sentence = meets
-    ? `${number(project(threshold).q)} units yield ${money(project(threshold).gp)} in gross profit. Volume steps are 1%.`
+    ? `${number(project(threshold).q)} units yield ${money(project(threshold).gp)} in gross profit. Growth is tested in 1% steps.`
     : "Try a smaller discount.";
   callout("threshold", title, sentence);
   $("match").hidden = !meets;
@@ -182,13 +189,13 @@ function order() {
   const mode = $("mode").value,
     cash = +$("cash").value,
     safety = +$("safety").value;
-  write("cashLabel", "£" + number(cash));
-  write("bufferLabel", safety + "%");
+  showRange("cash", "cashLabel", "£" + number(cash));
+  showRange("safety", "bufferLabel", safety + "%");
   const notes = {
-    base: "The base case uses the eight-week median. Confirm holiday trading dates before ordering.",
+    base: "Based on eight weeks of sales. Confirm holiday opening dates before ordering.",
     promo: `${d}% off and ${u}% more units across all products. Adjust both in Pricing.`,
     holiday:
-      "One prior holiday period suggests 36.19% of regular demand. Treat this as a sensitivity check.",
+      "This scenario assumes 36.19% of regular demand, based on one previous holiday period.",
   };
   write("buyNote", notes[mode]);
   const rows = plan(mode, cash * 100, safety, d, u);
@@ -346,7 +353,9 @@ function forecast() {
           month: "short",
           timeZone: "UTC",
         });
-        return `<div class="group ${i > 3 ? "test" : ""}" aria-label="${label}, actual ${a}, forecast ${f}"><b>${number(a)}</b><div class="pair"><i style="height:${(100 * a) / peak}%"></i><i style="height:${(100 * f) / peak}%"></i></div><b>${number(f)}</b>${label}</div>`;
+        const stage = i > 3 ? "Final test" : "Validation";
+        const summary = `${stage}, ${label} 2011. Actual ${number(a)} units, forecast ${number(f)} units.`;
+        return `<div class="group ${i > 3 ? "test" : ""}" role="img" aria-label="${summary}"><b>${number(a)}</b><div class="pair"><i style="height:${(100 * a) / peak}%"></i><i style="height:${(100 * f) / peak}%"></i></div><b>${number(f)}</b>${label}</div>`;
       })
       .join(""),
   );
@@ -416,7 +425,7 @@ function funnel() {
   );
   write(
     "eventNote",
-    `${number(c.source_events)} events across ${number(c.sessions)} observed sessions. Of ${c.purchase_sessions_any_path} sessions with a purchase event, ${c.purchase} completed every step in strictly increasing time order.`,
+    `${number(c.source_events)} events across ${number(c.sessions)} observed sessions. Of ${c.purchase_sessions_any_path} sessions with a purchase event, ${c.purchase} followed all four steps in order.`,
   );
 }
 function reset() {
@@ -433,6 +442,13 @@ for (const id of ["item", "testItem"]) {
   for (const r of data.panel)
     $(id).add(new Option(r.sku + " · " + r.name, r.sku));
 }
+// Only add a keyboard stop when a table needs horizontal scrolling.
+const tableObserver = new ResizeObserver((entries) => {
+  for (const { target } of entries)
+    target.tabIndex = target.scrollWidth > target.clientWidth ? 0 : -1;
+});
+for (const panel of document.querySelectorAll(".tabular"))
+  tableObserver.observe(panel);
 for (const b of document.querySelectorAll("nav button"))
   b.addEventListener("click", () => changeView(b.dataset.view));
 for (const id of ["item", "discount", "uplift"])

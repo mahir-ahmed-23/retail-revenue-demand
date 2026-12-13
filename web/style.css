@@ -136,7 +136,8 @@ select:hover {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-a:focus-visible {
+a:focus-visible,
+.tabular:focus-visible {
   outline: 3px solid #d2780e;
   outline-offset: 2px;
 }
@@ -215,8 +216,11 @@ h2 {
   letter-spacing: -0.036em;
   font-weight: 630;
 }
+aside h2,
 h3 {
   font-size: 17px;
+  font-weight: 650;
+  letter-spacing: normal;
   line-height: 1.3;
 }
 p {
@@ -235,16 +239,16 @@ select {
   margin-top: 7px;
   text-overflow: ellipsis;
 }
-output {
+label.spread span {
   font-size: 18px;
   color: var(--teal);
   font-weight: 700;
 }
 input[type="range"] {
   display: block;
-  margin: 11px 0 1px;
+  margin: 5px 0 0;
   width: 100%;
-  height: 18px;
+  height: 30px;
 }
 .ticks,
 .note,
@@ -594,6 +598,10 @@ footer p + p {
     gap: 11px;
   }
   .resources a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    gap: 3px;
     font-size: 12px;
   }
   .brand {
@@ -620,7 +628,7 @@ footer p + p {
   }
   nav {
     flex: 1;
-    gap: 0;
+    gap: 4px;
     justify-content: space-between;
   }
   nav button,
@@ -713,7 +721,7 @@ footer p + p {
   label.spread {
     display: block;
   }
-  output {
+  label.spread span {
     font-size: 16px;
   }
   .action {
@@ -725,8 +733,8 @@ footer p + p {
   .pill {
     font-size: 11px;
   }
-  .controls select {
-    font-size: 13px;
+  select {
+    font-size: 16px;
   }
   h2 {
     font-size: 24px;
